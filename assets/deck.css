@@ -2876,6 +2876,7 @@ html.cel,.cel body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto
 .cel .capa-lg{left:20px;bottom:18px;height:24px}
 .cel .capa-cn .capa-lg{height:27px}
 .cel .tela.capa .rot{position:static;bottom:auto;left:auto}
+.cel .c02-ec-e:nth-child(2) figure img{object-position:2% 50%!important}
 /* ===== celular em pé · capítulo 2 · Entender (telas 6 a 11) =====
    Só vale com .cel na frente: desktop e PDF não mudam. Cada tela vira uma página editorial em coluna. */
 
