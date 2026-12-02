@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vitrine digital · Geladeira Brastemp Inverse 447 L</title>
+<meta name="description" content="Demonstração conceitual de vitrine digital acessada pelo QR da peça de PDV. Forprintart · BPM162846.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--ink-2:#1d1d1d;--papel:#f4f5f2;--papel-2:#e8eae4;--branco:#fff;--laranja:#FF5000;--laranja-2:#ff7a3d;--verde:#8ED851;--verde-2:#5C9F24;--linha:rgba(17,17,17,.12);--t:'Poppins',system-ui,sans-serif;--c:'Roboto',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--c);background:#d9dcd4;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+img{display:block;max-width:100%}
+a{color:inherit}
+.app{max-width:480px;margin:0 auto;background:var(--papel);min-height:100vh;position:relative;overflow:hidden;padding-bottom:96px;box-shadow:0 0 60px rgba(0,0,0,.12)}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(17,17,17,.94);color:#fff;backdrop-filter:blur(8px)}
+.topo .marca{font-family:var(--t);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.topo .marca i{font-style:normal;color:var(--laranja)}
+.topo .demo{font-family:var(--t);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid rgba(255,255,255,.35);border-radius:99px}
+/* veio da loja */
+.loja{margin:14px 14px 0;border-radius:18px;background:var(--ink);color:#fff;padding:16px;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;position:relative;overflow:hidden;animation:entra .7s .1s both}
+.loja::after{content:'';position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(142,216,81,.35),transparent 70%)}
+.loja .ic{width:52px;height:52px;border-radius:14px;background:var(--verde);color:var(--ink);display:grid;place-items:center;position:relative}
+.loja .ic::before{content:'';position:absolute;inset:-5px;border-radius:18px;border:2px solid var(--verde);animation:halo 2.2s ease-out infinite}
+.loja .ic svg{width:28px;height:28px}
+.loja small{font-family:var(--t);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.loja b{display:block;font-family:var(--t);font-size:17px;line-height:1.2;margin:3px 0 4px}
+.loja p{font-size:13px;opacity:.78;line-height:1.4}
+.loja .chips{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.loja .chips span{font-family:var(--t);font-size:11px;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.1)}
+.loja .chips span em{font-style:normal;color:var(--verde)}
+.loja.direto{background:var(--papel-2);color:var(--ink)}
+.loja.direto small{color:var(--verde-2)}
+/* hero */
+.hero{padding:22px 18px 8px}
+.hero .cat{font-family:var(--t);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja)}
+.hero h1{font-family:var(--t);font-weight:800;font-size:27px;line-height:1.12;letter-spacing:-.015em;margin:8px 0 6px}
+.hero .mod{font-size:13px;opacity:.6}
+.foto{margin:16px 0 0;border-radius:22px;background:#fff;position:relative;height:420px;display:grid;place-items:center;overflow:hidden}
+.foto img{height:390px;width:auto;object-fit:contain;transition:opacity .35s}
+.foto .selo{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:6px}
+.foto .selo span{font-family:var(--t);font-weight:800;font-size:12px;padding:6px 10px;border-radius:10px;background:var(--ink);color:#fff}
+.foto .selo span.a{background:var(--verde);color:var(--ink)}
+.foto .cred{position:absolute;right:12px;bottom:10px;font-size:10px;opacity:.5}
+.ilus{display:none;width:150px;height:330px;border-radius:12px;background:linear-gradient(90deg,#c9ccc6,#eceee9 40%,#d3d6d0);position:relative;box-shadow:inset 0 0 0 2px #b9bcb5}
+.ilus::before{content:'';position:absolute;left:0;right:0;top:62%;height:2px;background:#a9aca5}
+.ilus::after{content:'';position:absolute;left:12px;top:18%;width:5px;height:24%;border-radius:3px;background:#9fa29b;box-shadow:0 calc(330px*.46) 0 #9fa29b}
+.ilus i{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-family:var(--t);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.55;font-style:normal}
+.foto.sem img{display:none}.foto.sem .ilus{display:block}.foto.sem .cred{display:none}
+.miniaturas{display:flex;gap:8px;margin-top:10px}
+.miniaturas button{flex:1;height:70px;border-radius:14px;border:2px solid transparent;background:#fff;display:grid;place-items:center;cursor:pointer;overflow:hidden;padding:4px}
+.miniaturas button img{max-height:60px;width:auto}
+.miniaturas button.on{border-color:var(--laranja)}
+.chips-p{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips-p span{font-family:var(--t);font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--linha)}
+/* capacidade */
+.cap{margin:18px 18px 0;background:#fff;border-radius:20px;padding:18px}
+.cap h2,.sec h2{font-family:var(--t);font-weight:800;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.cap .tot{display:flex;align-items:baseline;gap:6px;margin:6px 0 14px}
+.cap .tot b{font-family:var(--t);font-weight:800;font-size:46px;line-height:1;color:var(--laranja)}
+.cap .tot span{font-size:14px;opacity:.7}
+.barra{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--papel-2)}
+.barra i{display:block;height:100%;transform-origin:left;animation:cresce 1.2s .4s cubic-bezier(.3,.8,.2,1) both}
+.barra i:first-child{width:69.6%;background:linear-gradient(90deg,var(--laranja),var(--laranja-2))}
+.barra i:last-child{width:30.4%;background:#3a3a3a;animation-delay:.9s}
+.leg{display:flex;justify-content:space-between;margin-top:10px;font-size:13px}
+.leg b{font-family:var(--t);font-size:16px}
+.leg span{display:flex;align-items:center;gap:7px}
+.leg span::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--laranja)}
+.leg span+span::before{background:#3a3a3a}
+/* seções */
+.sec{padding:30px 18px 0}
+.sec .ey{font-family:var(--t);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-2);display:block;margin-bottom:6px}
+.difs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dif{background:#fff;border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.dif.vis{opacity:1;transform:none}
+.dif .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,80,0,.1);color:var(--laranja);display:grid;place-items:center}
+.dif .ic svg{width:24px;height:24px}
+.dif b{font-family:var(--t);font-size:15px;line-height:1.2}
+.dif span{font-size:12.5px;line-height:1.4;opacity:.72}
+.dif.lg{grid-column:1/3;flex-direction:row;align-items:center;gap:14px;background:var(--ink);color:#fff}
+.dif.lg .ic{background:var(--verde);color:var(--ink);flex:none}
+.dif.lg span{opacity:.75}
+table{width:100%;border-collapse:collapse;margin-top:14px;background:#fff;border-radius:18px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:500;opacity:.65;width:48%}
+td{font-family:var(--t);font-weight:600;font-size:13.5px}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.notas{margin-top:14px;font-size:11px;line-height:1.5;opacity:.6;display:flex;flex-direction:column;gap:4px}
+/* CTA */
+.cta{margin:30px 18px 0;padding:22px 18px;border-radius:22px;background:var(--laranja);color:#fff;text-align:center}
+.cta b{font-family:var(--t);font-size:20px;line-height:1.2;display:block}
+.cta p{font-size:13.5px;opacity:.9;margin:6px 0 16px}
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:16px;font-family:var(--t);font-weight:700;font-size:16px;text-decoration:none;background:var(--ink);color:#fff}
+.bt svg{width:20px;height:20px}
+.fixo{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(244,245,242,.94);backdrop-filter:blur(10px);border-top:1px solid var(--linha);z-index:30}
+.fixo .bt{background:var(--laranja);box-shadow:0 8px 24px rgba(255,80,0,.3)}
+.rod{margin:28px 18px 0;padding:18px 0 8px;border-top:1px solid var(--linha);font-size:11.5px;line-height:1.55;opacity:.7;text-align:center}
+.rod b{font-family:var(--t);font-weight:700;letter-spacing:.04em}
+@keyframes entra{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes halo{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes cresce{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dif{opacity:1;transform:none}}
+@media (min-width:520px){body{padding:24px 0}.app{border-radius:28px;min-height:auto}.fixo{bottom:24px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="q" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
+    <symbol id="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+    <symbol id="fo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5 0-7-3.3-7-7.2C5 9.5 8 7 12 7s7 2.5 7 6.8c0 3.9-2.5 7.2-7 7.2z"/><path d="M12 7c0-2 1-3.5 3-4"/></symbol>
+    <symbol id="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol>
+    <symbol id="en" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="es" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m13 8-3 4h4l-3 4"/></symbol>
+    <symbol id="pr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16"/></symbol>
+    <symbol id="ge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6 4 18"/><path d="m9 3 3 2 3-2M9 21l3-2 3 2"/></symbol>
+    <symbol id="cu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="aj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M19 4v16M5 9h6M5 15h10M13 7l2 2-2 2"/></symbol>
+    <symbol id="sa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="gr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  </defs>
+</svg>
+
+<main class="app">
+  <header class="topo"><span class="marca">Vitrine <i>digital</i></span><span class="demo">Demonstração</span></header>
+
+  <!-- veio da loja? lê ?origem= e ?loja= -->
+  <section class="loja direto" id="loja" aria-live="polite">
+    <span class="ic"><svg><use href="#q"/></svg></span>
+    <div><small id="lj-ey">Vitrine digital</small><b id="lj-t">Você está na vitrine do produto.</b><p id="lj-p">Aberta direto pelo link, sem leitura de QR.</p></div>
+  </section>
+
+  <section class="hero">
+    <span class="cat">Brastemp · Refrigeração</span>
+    <h1>Geladeira Frost Free Brastemp Inverse 447 Litros cor Inox</h1>
+    <span class="mod">Modelo BRE57FK · freezer embaixo · 2 portas</span>
+    <div class="foto" id="foto">
+      <img id="img" src="https://brastemp.vtexassets.com/arquivos/ids/285522-800-auto/Brastemp_Geladeira_BRE57FK_Imagem_Frontal_1.webp?v=639120510061930000&amp;quality=80" alt="Geladeira Brastemp Inverse 447 litros inox BRE57FK, vista frontal" referrerpolicy="no-referrer" onerror="document.getElementById('foto').classList.add('sem')">
+      <span class="ilus" aria-label="Ilustração de geladeira"><i>ilustração</i></span>
+      <div class="selo"><span>447 L</span><span class="a">A+++</span></div>
+      <span class="cred">Imagem: brastemp.com.br</span>
+    </div>
+    <div class="miniaturas" id="mini">
+      <button class="on" data-src="https://brastemp.vtexassets.com/arquivos/ids/285522-800-auto/Brastemp_Geladeira_BRE57FK_Imagem_Frontal_1.webp?v=639120510061930000&amp;quality=80" aria-label="Vista frontal"><img src="https://brastemp.vtexassets.com/arquivos/ids/285522-120-auto/Brastemp_Geladeira_BRE57FK_Imagem_Frontal_1.webp?v=639120510061930000&amp;quality=60" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"></button>
+      <button data-src="https://brastemp.vtexassets.com/arquivos/ids/285523-800-auto/Brastemp_Geladeira_BRE57FK_Imagem_Lateral_2.webp?v=639120510062100000&amp;quality=80" aria-label="Vista lateral"><img src="https://brastemp.vtexassets.com/arquivos/ids/285523-120-auto/Brastemp_Geladeira_BRE57FK_Imagem_Lateral_2.webp?v=639120510062100000&amp;quality=60" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"></button>
+      <button data-src="https://brastemp.vtexassets.com/arquivos/ids/285524-800-auto/Brastemp_Geladeira_BRE57FK_Imagem_Aberta_3.webp?v=639120510062400000&amp;quality=80" aria-label="Portas abertas"><img src="https://brastemp.vtexassets.com/arquivos/ids/285524-120-auto/Brastemp_Geladeira_BRE57FK_Imagem_Aberta_3.webp?v=639120510062400000&amp;quality=60" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"></button>
+      <button data-src="https://brastemp.vtexassets.com/arquivos/ids/285525-800-auto/Brastemp_Geladeira_BRE57FK_Imagem_Aberta_Produzida_4.webp?v=639120510062570000&amp;quality=80" aria-label="Aberta com alimentos"><img src="https://brastemp.vtexassets.com/arquivos/ids/285525-120-auto/Brastemp_Geladeira_BRE57FK_Imagem_Aberta_Produzida_4.webp?v=639120510062570000&amp;quality=60" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"></button>
+    </div>
+    <div class="chips-p"><span>Frost Free</span><span>Inverse</span><span>Inox</span><span>Touch Screen</span><span>42 dBA</span></div>
+  </section>
+
+  <section class="cap">
+    <h2>Capacidade</h2>
+    <div class="tot"><b>447</b><span>litros no total</span></div>
+    <div class="barra" role="img" aria-label="Geladeira 311 litros, freezer 136 litros"><i></i><i></i></div>
+    <div class="leg"><span>Geladeira <b>311 L</b></span><span>Freezer <b>136 L</b></span></div>
+  </section>
+
+  <section class="sec">
+    <span class="ey">Por que este modelo</span>
+    <h2>Tecnologias que se adaptam ao seu ritmo.</h2>
+    <div class="difs">
+      <div class="dif lg"><span class="ic"><svg><use href="#en"/></svg></span><div><b>A+++</b><br><span>Economiza até 30% de energia em relação à classificação A do Inmetro.</span></div></div>
+      <div class="dif"><span class="ic"><svg><use href="#ar"/></svg></span><b>Smart Flow</b><span>Circulação de ar uniforme: o alimento vai na prateleira que você quiser.</span></div>
+      <div class="dif"><span class="ic"><svg><use href="#fo"/></svg></span><b>Fresh Box</b><span>Frutas e legumes frescos por até 15 dias.¹</span></div>
+      <div class="dif"><span class="ic"><svg><use href="#fi"/></svg></span><b>Carbon AirFilter</b><span>Filtra o ar interno o tempo todo e acaba com odores.</span></div>
+      <div class="dif"><span class="ic"><svg><use href="#es"/></svg></span><b>Safe Power</b><span>Protege contra oscilações e preserva os alimentos por até 20 h sem luz.²</span></div>
+      <div class="dif"><span class="ic"><svg><use href="#ge"/></svg></span><b>Turbo Ice</b><span>Gelo na metade do tempo.³</span></div>
+      <div class="dif"><span class="ic"><svg><use href="#cu"/></svg></span><b>Twist Ice</b><span>Um giro na forminha e o gelo sai.</span></div>
+      <div class="dif"><span class="ic"><svg><use href="#pr"/></svg></span><b>Prateleiras Infinity</b><span>Vidro com borda infinita para visão panorâmica.</span></div>
+      <div class="dif"><span class="ic"><svg><use href="#aj"/></svg></span><b>Space Adapt</b><span>Organização que se adapta ao seu estilo de vida.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="ey">Ficha técnica</span>
+    <h2>Especificações</h2>
+    <table>
+      <tr><th>Tipo</th><td>Inverse (freezer embaixo), 2 portas</td></tr>
+      <tr><th>Degelo</th><td>Frost Free</td></tr>
+      <tr><th>Capacidade total</th><td>447 L</td></tr>
+      <tr><th>Geladeira / freezer</th><td>311 L / 136 L</td></tr>
+      <tr><th>Eficiência energética</th><td>A+++</td></tr>
+      <tr><th>Consumo aproximado</th><td>46,5 kWh</td></tr>
+      <tr><th>Nível de ruído</th><td>42 dBA</td></tr>
+      <tr><th>Dimensões (A × L × P)</th><td>184,5 × 70 × 75,5 cm</td></tr>
+      <tr><th>Peso sem embalagem</th><td>77 kg</td></tr>
+      <tr><th>Níveis de temperatura</th><td>5</td></tr>
+      <tr><th>Painel</th><td>Externo, Touch Screen</td></tr>
+      <tr><th>Alarme de porta aberta</th><td>Sim</td></tr>
+      <tr><th>Gavetas</th><td>3</td></tr>
+      <tr><th>Cor</th><td>Inox</td></tr>
+      <tr><th>Garantia do fornecedor</th><td>12 meses</td></tr>
+    </table>
+    <div class="notas">
+      <span>¹ Testes internos do fabricante com tomate, maçã, kiwi, pera, pimentão e chuchu.</span>
+      <span>² Teste com base no modelo Temperature Rise (IEC 62552 Cap 16), sem abertura de portas no período sem energia.</span>
+      <span>³ Em laboratório, com a função ativada, produz 378 g de gelo em até 3 horas.</span>
+      <span>Voltagem 110 V ou 220 V, conforme a versão escolhida na loja oficial.</span>
+    </div>
+  </section>
+
+  <section class="cta">
+    <b>Gostou? Veja na loja oficial.</b>
+    <p>Disponibilidade, voltagem e condições direto em brastemp.com.br.</p>
+    <a class="bt" href="https://www.brastemp.com.br/geladeira-brastemp-frost-free-inverse-447-litros-inox-bre57fk/p" target="_blank" rel="noopener">Ver na loja oficial Brastemp <svg><use href="#sa"/></svg></a>
+  </section>
+
+  <footer class="rod">
+    <b>Demonstração conceitual · Forprintart · BPM162846</b><br>
+    Nome, dados técnicos, diferenciais e imagens do produto: página oficial em brastemp.com.br, consultada em 02/12/2026. Sem preço nesta demonstração.
+  </footer>
+
+  <div class="fixo"><a class="bt" href="https://www.brastemp.com.br/geladeira-brastemp-frost-free-inverse-447-litros-inox-bre57fk/p" target="_blank" rel="noopener">Ver na loja oficial Brastemp <svg><use href="#sa"/></svg></a></div>
+</main>
+
+<script>
+(function(){
+  // banner "veio da loja?": lê origem e loja da URL (apenas texto, nada é enviado nesta demonstração)
+  var q = new URLSearchParams(location.search);
+  var origem = (q.get('origem') || '').slice(0, 40);
+  var loja = (q.get('loja') || '').slice(0, 40);
+  if (origem) {
+    var m = origem.match(/p\s*0?(\d{1,2})/i);
+    var peca = m ? 'P' + ('0' + m[1]).slice(-2) : origem.toUpperCase();
+    var nomes = {P03: 'régua de categoria', P02: 'placa', P08: 'stopper'};
+    var box = document.getElementById('loja');
+    box.classList.remove('direto');
+    document.getElementById('lj-ey').textContent = 'Veio da loja?';
+    document.getElementById('lj-t').textContent = 'Você leu o QR da peça ' + peca + (nomes[peca] ? ' · ' + nomes[peca] : '') + '.';
+    document.getElementById('lj-p').textContent = 'Visita medida por origem, de forma agregada e sem dado pessoal.';
+    var c = document.createElement('div'); c.className = 'chips';
+    [['Origem', /^qr/i.test(origem) ? 'QR' : origem], ['Peça', peca], ['Loja', loja || 'não informada']].forEach(function (p) {
+      var s = document.createElement('span'); s.textContent = p[0] + ' '; var e = document.createElement('em'); e.textContent = p[1]; s.appendChild(e); c.appendChild(s);
+    });
+    box.appendChild(c);
+  }
+  // galeria
+  var img = document.getElementById('img');
+  document.querySelectorAll('#mini button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#mini button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); img.style.opacity = 0;
+      setTimeout(function () { img.src = b.dataset.src; img.style.opacity = 1; }, 180);
+    });
+  });
+  // entrada dos diferenciais
+  var difs = document.querySelectorAll('.dif');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }); }, {threshold: .2});
+    difs.forEach(function (d, i) { d.style.transitionDelay = (i % 2) * 90 + 'ms'; io.observe(d); });
+  } else difs.forEach(function (d) { d.classList.add('vis'); });
+})();
+</script>
+</body>
+</html>

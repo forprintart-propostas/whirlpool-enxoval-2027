@@ -16,10 +16,22 @@
   const total=telas.length,dd=n=>String(n).padStart(2,'0');let atual=-1,verFala=false;
 
   /* celular: abaixo de 900 px as telas viram blocos empilhados */
-  const ehCel=()=>!modoPdf&&Math.min(innerWidth,screen.width||innerWidth)<900;
+  /* em pé: rolagem de quadros na largura do aparelho; deitado: apresentação normal */
+  const ehCel=()=>!modoPdf&&innerWidth<900&&innerHeight>innerWidth;
+  const aviso=document.createElement('div');aviso.className='cel-aviso';
+  aviso.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/><path d="M20 8a8 8 0 0 1 0 8"/></svg><span>Deite o celular para ver como apresentação</span><a href="whirlpool-forprintart-enxoval-2027.pdf" download>PDF</a>';
+  document.body.prepend(aviso);
   function escala(){
-    html.classList.toggle('cel',ehCel());
-    if(html.classList.contains('cel')){stage.style.transform='';return;}
+    const era=html.classList.contains('cel'),cel=ehCel();
+    html.classList.toggle('cel',cel);
+    if(!modoPdf)html.classList.toggle('pdf',cel);
+    if(cel){
+      stage.style.transform='';html.style.setProperty('--z',innerWidth/1600);
+      telas.forEach(t=>{t.classList.remove('saindo');t.classList.add('ativa');});
+      setTimeout(()=>telas.forEach(fios),120);
+      return;
+    }
+    if(era){telas.forEach((t,i)=>{if(i!==atual)t.classList.remove('ativa');});}
     stage.style.transform='scale('+Math.min(innerWidth/1600,innerHeight/900)+')';
   }
   addEventListener('resize',escala);addEventListener('orientationchange',escala);escala();
@@ -77,8 +89,35 @@
     history.replaceState(null,'','#'+(n+1));mostrarFala();marcaFio(t);
   }
   function marcaFio(t){const p=+(t.dataset.parte||0);$$('#fio li').forEach(li=>{const k=+li.dataset.p;li.classList.toggle('on',k===p);li.classList.toggle('feito',k<p);});$('#fio').classList.toggle('some',!p);}
+
+  /* conectores: dentro de .k-rede, filhos com data-k="a" e data-liga="b c" ganham fio curvo com seta e ponto que corre */
+  const NS='http://www.w3.org/2000/svg';
+  function fios(t){
+    const cel=html.classList.contains('cel');
+    t.querySelectorAll('.k-rede').forEach(r=>{
+      let svg=r.querySelector(':scope>svg.k-fios');if(svg)svg.remove();
+      if(!r.offsetWidth)return;
+      svg=document.createElementNS(NS,'svg');svg.setAttribute('class','k-fios');svg.setAttribute('aria-hidden','true');
+      const id='m'+Math.random().toString(36).slice(2,8);
+      svg.innerHTML='<defs><marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="k-ponta" d="M0 0L10 5L0 10z"/></marker></defs>';
+      const box=el=>{let x=0,y=0,e=el;while(e&&e!==r){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent;}return{x,y,w:el.offsetWidth,h:el.offsetHeight};};
+      r.querySelectorAll('[data-liga]').forEach(a=>{
+        a.dataset.liga.split(/\s+/).filter(Boolean).forEach((alvo,i)=>{
+          const b=r.querySelector('[data-k="'+alvo+'"]');if(!b)return;
+          const A=box(a),B=box(b),ax=A.x+A.w/2,ay=A.y+A.h/2,bx=B.x+B.w/2,by=B.y+B.h/2,g=6;
+          let d;
+          if(Math.abs(bx-ax)>=Math.abs(by-ay)){const s=bx>ax?1:-1,x1=ax+s*(A.w/2+g),x2=bx-s*(B.w/2+g+4),m=(x2-x1)/2;d='M'+x1+' '+ay+' C'+(x1+m)+' '+ay+' '+(x2-m)+' '+by+' '+x2+' '+by;}
+          else{const s=by>ay?1:-1,y1=ay+s*(A.h/2+g),y2=by-s*(B.h/2+g+4),m=(y2-y1)/2;d='M'+ax+' '+y1+' C'+ax+' '+(y1+m)+' '+bx+' '+(y2-m)+' '+bx+' '+y2;}
+          const pa=document.createElementNS(NS,'path');pa.setAttribute('d',d);pa.setAttribute('marker-end','url(#'+id+')');svg.appendChild(pa);
+          if(!modoPdf&&!cel){const c=document.createElementNS(NS,'circle');c.setAttribute('r','5');const am=document.createElementNS(NS,'animateMotion');am.setAttribute('dur',(2.2+i*.3)+'s');am.setAttribute('repeatCount','indefinite');am.setAttribute('path',d);am.setAttribute('begin',(.9+i*.25)+'s');c.appendChild(am);svg.appendChild(c);}
+        });
+      });
+      r.prepend(svg);
+    });
+  }
+  addEventListener('resize',()=>{if(atual>=0)setTimeout(()=>fios(telas[atual]),80);});
   function entra(t){
-    t.classList.remove('visivel');t.classList.add('ativa');
+    t.classList.remove('visivel');t.classList.add('ativa');fios(t);
     t.querySelectorAll('[data-conta]').forEach(el=>{if(!el.closest('.painel'))contar(el);});
     iniciaTimers(t);
   }
