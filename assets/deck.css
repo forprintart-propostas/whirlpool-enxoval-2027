@@ -1062,6 +1062,28 @@ table.pecas-t,table.mtz{margin-top:24px;width:100%;border-collapse:collapse}
 .rota-l p{font-size:15.5px;line-height:1.45;margin:4px 0 0}
 .rota-l strong{display:block;font-family:var(--titulo);font-size:17px;margin-bottom:2px}
 
+/* capa: texto num painel preto à esquerda, Brastemp e Consul em fotos oficiais à direita */
+.capa-marcas{position:absolute;top:0;right:0;bottom:0;width:58%;display:grid;grid-template-rows:1fr 1fr;gap:4px;background:#050505;z-index:1}
+.capa-m{position:relative;margin:0;overflow:hidden}
+.capa-amb{width:100%;height:100%;object-fit:cover;display:block}
+.capa-bt .capa-amb{object-position:50% 42%}
+.capa-cn .capa-amb{object-position:50% 46%}
+.capa-m::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.55) 0,rgba(5,5,5,0) 28%),linear-gradient(0deg,rgba(5,5,5,.6) 0,rgba(5,5,5,0) 38%)}
+.capa-lg{position:absolute;left:36px;bottom:30px;z-index:2;height:30px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.capa-cn .capa-lg{height:34px}
+.tela.capa .texto{width:600px;top:190px}
+.tela.capa h1{font-size:62px;line-height:1.06;margin:22px 0 26px}
+.tela.capa .lead{font-size:14px;max-width:540px;line-height:1.6}
+.tela.capa .rot{right:auto;left:88px;top:auto;bottom:100px;writing-mode:horizontal-tb}
+html:not(.pdf) .capa.ativa .capa-m{animation:capaAbre 1.3s cubic-bezier(.7,0,.2,1) both}
+html:not(.pdf) .capa.ativa .capa-cn{animation-delay:.18s}
+html:not(.pdf) .capa.ativa .capa-amb{animation:capaZoom 12s ease-out both}
+html:not(.pdf) .capa.ativa .capa-lg{animation:capaLogo .8s 1.2s ease both}
+html:not(.pdf) .capa.ativa .capa-cn .capa-lg{animation-delay:1.38s}
+@keyframes capaAbre{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes capaZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes capaLogo{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
 /* ===== KIT VISUAL · ícones, setas, conectores e infográficos animados =====
    Tudo anima quando a tela fica .ativa; no PDF e no celular aparece no estado final.
    Atraso por elemento: style="--d:.4s". Cores: verde Forprintart sobre papel ou preto. */
@@ -1497,6 +1519,54 @@ html:has(.c02-fab.ativa) #topoBt,html:has(.c02-fab.ativa) #cont,html:has(.c02-fa
 .c02-lados p+p{border-top-color:var(--teal)}
 .c02-lados b{font-family:var(--titulo);font-weight:600;font-size:22px;line-height:1.1}
 .c02-lados span{font-size:16px;line-height:1.35;opacity:.85}
+
+/* 03 · agência no CENU (alto) + fábrica no Cambuci (baixo), na coluna de fotos */
+.c02-fab-cenu{position:absolute;right:0;top:0;width:640px;height:356px;margin:0;overflow:hidden;z-index:1;background:var(--ink)}
+.c02-fab-cenu>img{width:100%;height:100%;object-fit:cover;object-position:42% 62%;display:block;transform-origin:40% 60%}
+html:not(.pdf) .tela.ativa .c02-fab-cenu>img{animation:c02Cenu 14s ease-out both}
+@keyframes c02Cenu{from{transform:scale(1.09)}to{transform:scale(1)}}
+.c02-fab-cenu::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(17,17,17,.42) 0,rgba(17,17,17,0) 24%,rgba(17,17,17,0) 62%,rgba(17,17,17,.62) 100%)}
+.c02-fab-cenu figcaption{position:absolute;left:32px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:3px;color:#fff;font:600 15px/20px var(--titulo)}
+.c02-fab-cenu figcaption span{font:500 12px/16px var(--titulo);letter-spacing:.04em;opacity:.82}
+.c02-fab-cenu figcaption::before{content:'';width:28px;height:2px;margin-bottom:8px;background:var(--lime)}
+.c02-fab-foto{top:360px}
+.c02-fab-foto>img{object-position:40% 44%}
+.c02-fab-foto::after{background:linear-gradient(180deg,rgba(17,17,17,0) 0,rgba(17,17,17,0) 30%,rgba(17,17,17,.84) 46%,rgba(17,17,17,.9) 100%)}
+
+/* 04 · casa completa: quatro etapas num trilho que termina na loja */
+.c02-ec-m{right:88px}
+.c02-ec-m h2{font-size:52px;max-width:1100px}
+.c02-ec-m h2 em{font-style:normal;color:var(--lime)}
+.c02-ec-trilho{position:absolute;left:88px;right:88px;top:300px;height:2px;z-index:1}
+.c02-ec-fio{position:absolute;inset:0;background:linear-gradient(90deg,rgba(142,216,81,.25),var(--lime) 80%);transform-origin:left}
+.tela.ativa .c02-ec-fio{animation:kCresce 1.8s .3s cubic-bezier(.45,0,.2,1) both}
+.c02-ec-job{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(142,216,81,.18),0 0 24px rgba(142,216,81,.7);opacity:0}
+html:not(.pdf) .tela.ativa .c02-ec-job{animation:c02Job 6.5s 2.2s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes c02Job{0%{left:0;opacity:0}6%{opacity:1}22%,28%{left:calc(25% - 64px)}44%,50%{left:calc(50% - 128px)}66%,72%{left:calc(75% - 190px)}88%{left:calc(100% - 12px);opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+.c02-ec-etapas{position:absolute;left:88px;top:286px;width:1176px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;list-style:none;margin:0;padding:0;z-index:2}
+.c02-ec-e{display:flex;flex-direction:column;min-width:0}
+.c02-ec-n{display:flex;align-items:center;gap:10px;height:30px;width:max-content;padding-right:12px;background:var(--ink-2);font:600 13px/1 var(--titulo);letter-spacing:.08em;color:var(--lime)}
+.c02-ec-n::before{content:'';width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--lime);box-sizing:border-box}
+.c02-ec-e h3{font-family:var(--titulo);font-weight:700;font-size:30px;line-height:1.1;letter-spacing:-.01em;margin:14px 0 16px}
+.c02-ec-e figure{margin:0;height:170px;border-radius:6px;overflow:hidden;background:#1b1b1b}
+.c02-ec-e figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.c02-ec-e:hover figure img{transform:scale(1.04)}
+.c02-ec-e ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.c02-ec-e ul li{font-size:16px;line-height:1.3;padding-left:16px;position:relative;opacity:.86}
+.c02-ec-e ul li::before{content:'';position:absolute;left:0;top:.6em;width:7px;height:1.5px;background:var(--lime)}
+.c02-ec-k{display:flex;align-items:baseline;gap:10px;margin:20px 0 0;padding-top:14px;border-top:1px solid rgba(244,245,242,.16)}
+.c02-ec-k b{font-family:var(--titulo);font-weight:800;font-size:40px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.c02-ec-k b i{font-style:normal}
+.c02-ec-k b small{font-size:.45em;font-weight:700;color:var(--lime);margin-left:2px;letter-spacing:0}
+.c02-ec-k span{font-size:13px;line-height:1.3;opacity:.7}
+.c02-ec-loja{position:absolute;left:1296px;right:88px;top:286px;height:442px;margin:0;border-radius:6px;overflow:hidden;z-index:2;border:2px solid var(--lime)}
+.c02-ec-loja img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;display:block}
+.c02-ec-loja::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 50%,rgba(10,10,10,.9) 100%)}
+.c02-ec-loja figcaption{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;font:600 17px/1.25 var(--titulo);color:#fff}
+.c02-ec-loja figcaption span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.c02-ec-frase{position:absolute;left:88px;right:88px;top:758px;margin:0;font:500 18px/1.4 var(--titulo);opacity:.9}
+.pdf .c02-ec-fio{animation:none!important;transform:none!important}
+.pdf .c02-ec-job{display:none}
 
 /* ===== capítulo 2 · Entender (telas 6 a 11) · linguagem de investigação =====
    Tudo que anima aqui tem estado final como estado base; no PDF e no celular (.pdf) a animação some. */
@@ -2632,14 +2702,817 @@ html:not(.pdf) .tela.ativa .c06m-bars{animation:c06mSobe .6s 3.85s both}
 /* PDF e celular: estado final, sem movimento */
 .pdf .c07-fu,.pdf .c07-loj .l,.pdf .c07-sku,.pdf .c07-sis,.pdf .c07-ini,.pdf .c07-rs,.pdf .c07-rv,.pdf .c07-esc .c07-deg,.pdf .c07-sobe,.pdf .c07-traco path,.pdf .c07-traco circle,.pdf .c07-ob span{animation:none!important}
 .pdf .c07-fundo img{transform:none}
-/* celular em pé: as telas viram uma rolagem de quadros 16:9 na largura do aparelho, já no estado final (como no PDF).
-   Deitado, o celular volta a ser apresentação com deslizar. */
-html.cel,.cel body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
-.cel #wrap{position:static;inset:auto;overflow:visible;padding:0 0 24px}
-.cel #stage{position:relative;left:auto;top:auto;margin:0;height:auto;transform:none!important;overflow:visible;zoom:var(--z,.24)}
-.cel .tela{position:relative;inset:auto;display:block;width:1600px;height:900px;opacity:1;visibility:visible;transform:none;filter:none;transition:none;margin:0 0 36px}
-.cel #rodape,.cel #fio,.cel #wipe,.cel #faixas,.cel .grao,.cel #topoBt,.cel #fala,.cel #cursor,.cel #anel,.cel #sumario{display:none}
+.c07-fundo-m{width:46%;display:grid;grid-template-rows:1fr 1fr;gap:3px}
+.c07-fundo-m img{opacity:.62;min-height:0}
+/* ===== celular em pé: cada slide vira uma coluna legível na largura real do aparelho =====
+   Nada de miniatura de 1600 × 900. As telas ficam empilhadas, no estado final (como no PDF),
+   com tipografia de leitura: título 28 px, texto 15 px, notas 11 px. Deitado, o celular volta a
+   ser apresentação com deslizar. O ajuste fino de cada slide fica em src/m*.css (sempre com .cel na frente). */
+html.cel,.cel body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;background:var(--ink)}
+.cel #wrap{position:static;inset:auto;overflow:visible;padding:0}
+.cel #stage{position:static;left:auto;top:auto;width:auto;height:auto;margin:0;transform:none!important;overflow:visible;zoom:1}
+.cel #rodape,.cel #fio,.cel #wipe,.cel #faixas,.cel .grao,.cel #topoBt,.cel #fala,.cel #cursor,.cel #anel,.cel #sumario,.cel .nav,.cel #prog{display:none!important}
+
+/* moldura da tela */
+.cel .tela{position:relative;inset:auto;display:flex;flex-direction:column;gap:22px;width:100%;height:auto;min-height:0;opacity:1;visibility:visible;transform:none;filter:none;transition:none;margin:0;padding:22px 20px 26px;overflow:hidden;border-bottom:1px solid rgba(127,127,127,.22)}
+.cel .tela::before{display:none}
+.cel .tela .topo{position:static;height:auto;gap:10px;order:-2}
+.cel .tela .topo img.cli-logo{height:20px;margin-top:3px}
+.cel .tela .topo img.lab{height:13px}
+.cel .tela .cap-tag{display:none}
+.cel .tela .miolo{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;display:flex;flex-direction:column;gap:22px;width:auto;height:auto}
+.cel .tela .cab{max-width:none;gap:10px}
+.cel .tela .cab h2,.cel .tela h2{font-size:28px!important;line-height:1.12!important;letter-spacing:-.01em}
+.cel .tela h1{font-size:36px!important;line-height:1.06!important}
+.cel .tela .cab h2 br,.cel .tela h1 br{display:none}
+.cel .tela .eyebrow{font-size:12px}
+.cel .tela .lead{font-size:15px;line-height:1.45}
+.cel .tela p,.cel .tela li{font-size:max(15px,1em)}
+.cel .tela .fonte{position:static;order:99;left:auto;right:auto;bottom:auto;font-size:10.5px;line-height:1.45;margin-top:4px;opacity:.6}
+.cel .tela aside.roteiro{display:none}
+.cel .tela img{max-width:100%}
+.cel .tela svg{max-width:100%}
+
+/* animações: no celular tudo aparece no estado final */
+.cel .tela *{animation-delay:0s!important}
+.cel .anima,.cel .k-sobe,.cel .k-pop,.cel .k-faixa,.cel .k-cresce{opacity:1!important;transform:none!important;clip-path:none!important}
+
+/* faixa "deite o celular" */
 .cel-aviso{display:none}
 .cel .cel-aviso{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;padding:10px 16px;background:var(--ink);color:var(--paper);font:500 13px/1.3 var(--titulo);border-bottom:1px solid var(--linha-cl)}
 .cel .cel-aviso svg{width:20px;height:20px;flex:none;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cel .cel-aviso a{margin-left:auto;color:var(--lime);text-decoration:none;font-weight:600;white-space:nowrap}
+/* ===== celular em pé · slides 1 a 5 (abertura e capítulo 1) ===== */
+
+/* ---------- 01 · capa: logos, título, render sangrado, assinatura ---------- */
+.cel .tela.capa{gap:0;padding-bottom:22px}
+.cel .capa .topo{margin-bottom:34px}
+.cel .capa .texto{position:static;order:1;width:auto;left:auto;top:auto}
+.cel .capa .eyebrow{display:block;font-size:12px;line-height:1.5;letter-spacing:.1em}
+.cel .capa .eyebrow b{display:block}
+.cel .tela.capa h1 br{display:inline}
+.cel .tela.capa h1{font-size:40px!important;line-height:1.06!important;margin:16px 0 18px;letter-spacing:-.015em}
+.cel .capa .lead{font-size:13px!important;line-height:1.55;letter-spacing:.07em;margin:0;max-width:none}
+.cel .capa .foto{position:relative;order:2;inset:auto;top:auto;bottom:auto;left:auto;right:auto;width:auto;height:268px;margin:30px -20px 0;transform:none!important;transition:none!important}
+.cel .capa .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505 0,rgba(5,5,5,0) 30%,rgba(5,5,5,0) 70%,#050505 100%)}
+.cel .capa .foto img{object-position:64% 50%}
+.cel .capa .veu{display:none}
+.cel .capa .tag-render{position:relative;order:3;right:auto;top:auto;align-self:flex-start;margin-top:-36px;font-size:12px;padding:5px 8px}
+.cel .capa .rot{position:static;order:4;writing-mode:horizontal-tb;right:auto;top:auto;font-size:12px;letter-spacing:.12em;margin-top:22px;opacity:.6}
+
+/* ---------- 02 · resumo executivo: lista, fotos das marcas, números ---------- */
+.cel .rx2-lista{position:static;width:auto;left:auto;top:auto}
+.cel .rx2-lista li{grid-template-columns:30px 1fr auto;padding:16px 0 15px}
+.cel .rx2-n{font-size:12px;padding-top:6px}
+.cel .rx2-lista b{font-size:20px;line-height:1.15}
+.cel .rx2-t{font-size:15px;line-height:1.35;margin-top:4px}
+.cel .rx2-lista em{font-size:14px;padding-left:12px}
+.cel .rx2-fotos{position:static;left:auto;right:auto;top:auto;grid-template-rows:none;grid-template-columns:1fr;row-gap:10px}
+.cel .rx2-f{height:190px}
+.cel .rx2-logo{left:14px;bottom:12px;width:104px}
+.cel .rx2-logo.cn{width:84px}
+.cel .rx2-leg{font-size:16px;margin-top:0}
+.cel .rx2-kpis{position:static;left:auto;right:auto;bottom:auto;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.cel .rx2-kpis div,.cel .rx2-kpis div:first-child{padding:14px 0 16px;border-left:0;border-bottom:1px solid rgba(17,17,17,.18)}
+.cel .rx2-kpis div:nth-child(2n){padding-left:18px;border-left:1px solid rgba(17,17,17,.18)}
+.cel .rx2-kpis div:last-child{grid-column:1/-1}
+.cel .rx2-kpis b{font-size:34px}
+.cel .rx2-kpis small{font-size:15px}
+.cel .rx2-kpis span{font-size:14px;line-height:1.3;margin-top:6px}
+
+/* ---------- 03 · fábrica e agência: números, agência, foto + fábrica em placa escura ---------- */
+.cel .c02-fab-m{order:1}
+.cel .c02-fab-nums{grid-template-columns:1fr 1fr;margin-top:4px}
+.cel .c02-fab-nums>div{padding:12px 0 12px}
+.cel .c02-fab-nums>div:nth-child(2n){padding-left:18px}
+.cel .c02-fab-nums b{font-size:50px}
+.cel .c02-fab-nums span{font-size:14px;white-space:normal}
+.cel .c02-fab-seq{display:contents}
+.cel .c02-fab-fio{display:none}
+.cel .c02-fab-g{position:static;top:auto;left:auto;width:auto}
+.cel .c02-fab-g h3{font-size:15px;line-height:20px;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--linha-2)}
+.cel .c02-fab-g ol{grid-template-columns:repeat(3,1fr);column-gap:12px;row-gap:14px}
+.cel .c02-fab-g li{font-size:15px;white-space:normal}
+.cel .c02-fab-g li::before{font-size:12px;margin-bottom:3px}
+.cel .c02-ga{order:2;margin-top:6px}
+.cel .c02-fab-foto{position:relative;order:4;top:auto;right:auto;bottom:auto;width:auto;height:250px;margin:-18px -20px 0}
+.cel .c02-fab-foto::after{background:linear-gradient(180deg,rgba(17,17,17,0) 55%,var(--ink) 100%)}
+.cel .c02-gf{order:5;margin:-22px -20px 0;padding:6px 20px 24px;background:var(--ink)}
+.cel .c02-gf h3{border-color:rgba(255,255,255,.35)}
+.cel .c02-fab .fonte{margin-top:0}
+.cel .c02-fab-cenu{position:relative;order:3;top:auto;right:auto;width:auto;height:240px;margin:4px -20px 0}
+.cel .c02-fab-cenu>img{object-position:40% 64%}
+.cel .c02-fab-cenu figcaption{left:20px;bottom:16px;font-size:15px}
+.cel .c02-fab-cenu figcaption span{font-size:12px}
+
+/* ---------- 04 · Whirlpool no portfólio: dois lados, três cases, números ---------- */
+.cel .c02-lid-m{display:flex}
+.cel .c02-lados{grid-template-columns:1fr 1fr;column-gap:18px;margin-top:2px}
+.cel .c02-lados p{padding-top:12px;border-top-width:6px}
+.cel .c02-lados b{font-size:18px}
+.cel .c02-lados span{font-size:14px;line-height:1.35}
+.cel .c02-wp{position:static;left:auto;right:auto;top:auto;height:auto;grid-template-columns:1fr;grid-template-rows:none;gap:10px}
+.cel .c02-wp-f,.cel .c02-wp-f.c02-wa{grid-row:auto;aspect-ratio:2.4}
+.cel .c02-led{position:static;left:auto;right:auto;top:auto;flex-direction:column;gap:22px}
+.cel .c02-led-g{width:100%}
+.cel .c02-led-g h3{font-size:14px;line-height:18px;margin-bottom:0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.cel .c02-led-g>div{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cel .c02-led-g.c02-led-b{padding-left:0;border-left:0}
+.cel .c02-led-g.c02-led-b>div{grid-template-columns:repeat(3,1fr)}
+.cel .c02-led p{font-size:14px;line-height:1.3;white-space:normal;padding:12px 0 12px;border-bottom:1px solid var(--linha)}
+.cel .c02-led b{display:block;font-size:34px;margin:0 0 4px}
+
+/* ---------- 05 · tecnologia: lista, peças em RA, parede de cases e logos ---------- */
+.cel .c02-tec-m{order:1}
+.cel .c02-tec-corpo{grid-template-columns:1fr;gap:22px;margin-top:0}
+.cel .c02-cad li{grid-template-columns:32px 1fr;padding:12px 0 12px;row-gap:2px}
+.cel .c02-cad li::before{font-size:12px;line-height:24px}
+.cel .c02-cad b{font-size:19px;line-height:24px}
+.cel .c02-cad li span{font-size:15px}
+.cel .c02-cel{width:auto;height:auto;border-radius:0;border:0;padding:0;background:none;box-shadow:none}
+.cel .c02-cel::before,.cel .c02-cel-tela::after{display:none}
+.cel .c02-cel-tela{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:auto;border-radius:0;padding:14px 12px 12px;background:linear-gradient(180deg,#f7f7f4 0,#e6e8e2 100%)}
+.cel .tela .c02-ar,.cel .tela .c02-ar:first-of-type{position:relative;inset:auto;opacity:1!important;animation:none!important;display:flex;flex-direction:column;gap:6px}
+.cel .c02-ar img{height:118px}
+.cel .c02-ar::after{position:static;font-size:12px;line-height:1.2}
+.cel .c02-parede{position:relative;order:2;top:auto;bottom:auto;right:auto;width:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:8px;overflow:visible;animation:none!important;opacity:1!important}
+.cel .c02-parede::before,.cel .c02-parede::after{display:none}
+.cel .c02-col,.cel .c02-pc{display:contents}
+.cel .c02-pc[aria-hidden="true"]{display:none}
+.cel .c02-tl{grid-column:span 4}
+.cel .c02-tl.c02-tcs,.cel .c02-tl.c02-tpf{height:auto;aspect-ratio:1;order:1}
+.cel .c02-c1 .c02-pc:first-child .c02-tl:first-child{grid-column:1/-1;aspect-ratio:auto;height:200px;order:0}
+.cel .c02-tl.c02-tlg{grid-column:span 3;height:58px;order:2;padding:8px}
+.cel .c02-tl.c02-tlg img{max-width:100%;max-height:30px}
+.cel .c02-parede-n{position:static;order:3;left:auto;bottom:auto;font-size:15px;margin-top:-4px}
+.cel .c02-parede-n b{font-size:44px}
+.cel .tela.c02-lid h2 br{display:inline}
+.cel .c02-led-g>div{align-items:stretch}
+
+/* ---------- 04 · casa completa: etapas compactas sobre um trilho vertical ---------- */
+.cel .c02-ec-trilho{display:none}
+.cel .c02-ec-m h2{font-size:30px!important}
+.cel .c02-ec-etapas{position:relative;left:auto;top:auto;width:auto;display:flex;flex-direction:column;gap:0;padding-left:20px;border-left:2px solid var(--lime);margin-left:6px}
+.cel .c02-ec-e{display:grid;grid-template-columns:96px 1fr;column-gap:14px;padding:0 0 22px}
+.cel .c02-ec-n,.cel .c02-ec-e h3,.cel .c02-ec-k{grid-column:1/-1}
+.cel .c02-ec-n{position:relative;background:none;height:auto;padding:0}
+.cel .c02-ec-n::before{position:absolute;left:-29px;top:50%;margin-top:-7px}
+.cel .c02-ec-e h3{font-size:24px;margin:4px 0 10px}
+.cel .c02-ec-e figure{height:96px;border-radius:5px}
+.cel .c02-ec-e ul{margin:0;gap:5px;align-self:center}
+.cel .c02-ec-e ul li{font-size:15px;line-height:1.25;padding-left:13px}
+.cel .c02-ec-k{margin-top:12px;padding-top:10px}
+.cel .c02-ec-k b{font-size:32px}
+.cel .c02-ec-k span{font-size:13px}
+.cel .c02-ec-loja{position:relative;left:auto;right:auto;top:auto;height:220px;margin:-4px 0 0}
+.cel .c02-ec-loja img{object-position:40% 62%}
+.cel .c02-ec-frase{position:static;font-size:18px}
+
+/* capa nova: fotos oficiais Brastemp e Consul empilhadas abaixo do título */
+.cel .tela.capa .texto{width:auto;top:auto}
+.cel .tela.capa h1{font-size:40px!important}
+.cel .tela.capa .lead{font-size:13px!important}
+.cel .capa-marcas{position:relative;order:2;inset:auto;width:auto;grid-template-rows:190px 190px;gap:3px;margin:30px -20px 0}
+.cel .capa-lg{left:20px;bottom:18px;height:24px}
+.cel .capa-cn .capa-lg{height:27px}
+.cel .tela.capa .rot{position:static;bottom:auto;left:auto}
+/* ===== celular em pé · capítulo 2 · Entender (telas 6 a 11) =====
+   Só vale com .cel na frente: desktop e PDF não mudam. Cada tela vira uma página editorial em coluna. */
+
+/* ---------- 6 · o desafio: pedido do RFP, depois o gráfico na largura toda ---------- */
+.cel .c03-des{position:static;display:flex;flex-direction:column;align-items:stretch;gap:30px}
+.cel .c03-rfp{padding:30px 20px 10px;transform:none;box-shadow:0 1px 2px rgba(17,17,17,.08),0 12px 22px -16px rgba(17,17,17,.3)}
+.cel .c03-rfp::before{left:20px;right:20px;top:18px}
+.cel .c03-rfp-cab{font-size:14px;margin:2px 0 6px}
+.cel .c03-rfp ul{gap:0;padding:0}
+.cel .c03-it{font-size:16px;gap:12px;padding:12px 0}
+.cel .c03-it::after{bottom:0}
+.cel .c03-it svg.ico{width:18px;height:18px}
+.cel .c03-graf{gap:0;margin:0 -20px}
+.cel .c03-ch{display:block;width:100%}
+/* rótulos do gráfico em unidades do viewBox (900 de largura): 28 ≈ 12 px na tela de 390 */
+.cel .c03-eixo text,.cel .c03-trocas text{font-size:28px}
+.cel .c03-eixo text{transform:translateX(-16px)}
+.cel .c03-trocas line{stroke-width:2.5}
+.cel .c03-eixo line{stroke-width:2}
+.cel .c03-sku{stroke-width:4.5}
+.cel .c03-marca{stroke-width:7}
+.cel .c03-q circle{r:8px}
+.cel .c03-rot-m{font-size:32px}
+.cel .c03-rot-s{font-size:29px}
+.cel .c03-rot-s+.c03-rot-s{transform:translateY(10px)}
+.cel .c03-rot-q{font-size:28px;transform:translate(-18px,54px)}
+.cel .tela .c03-leit{font-size:22px;margin:6px 20px 0;padding-top:18px}
+
+/* ---------- 7 · brastemp: capas e contagem, depois cada página do guia com a sua nota ---------- */
+.cel .c03-mesa{position:static;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:14px;row-gap:22px;align-items:start}
+.cel .c03-pilha{position:static;grid-column:1/-1;grid-row:1;width:auto;height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:6px;border-bottom:1px solid var(--linha-cl2)}
+.cel .c03-pilha img{position:static;width:100%;height:auto;transform:none!important;box-shadow:0 8px 16px rgba(0,0,0,.45)}
+.cel .c03-cont{position:static;grid-column:1/-1;order:-1;transform:none;background:none;box-shadow:none;padding:0 0 6px;color:var(--paper);gap:12px}
+.cel .c03-cont b{font-size:54px}
+.cel .c03-cont span{font-size:16px;max-width:none}
+.cel .c03-pg{position:relative;left:auto!important;top:auto!important;width:auto!important;transform:none!important;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.cel .c03-pg.pa{grid-row:2}.cel .c03-nota.n1{grid-row:2}
+.cel .c03-pg.pb{grid-row:3}.cel .c03-nota.n2{grid-row:3}
+.cel .c03-pg.pc{grid-row:4}.cel .c03-nota.n3{grid-row:4}
+.cel .c03-pg.pd{grid-row:5}.cel .c03-nota.n4{grid-row:5}
+.cel .c03-pg.pe{grid-row:6}.cel .c03-nota.n5{grid-row:6}
+.cel .c03-pg{grid-column:1;display:block;padding:0;border:0;min-height:0}
+.cel .c03-nota{position:static;grid-column:2;width:auto!important;transform:none!important;padding:12px 12px 12px 13px;gap:8px;box-shadow:none;border-top-width:2px}
+.cel .c03-nota q{font-size:16px;line-height:1.15}
+.cel .c03-nota p{flex-direction:column;gap:1px}
+.cel .c03-nota small{font-size:12px;min-width:0}
+.cel .c03-nota p b{font-size:15px}
+.cel .c03-prop{height:22px}
+.cel .c03-prop-l{font-size:12px;letter-spacing:0;flex-direction:column;gap:2px}
+.cel .c03-prop-l span:first-child::after{content:' laranja'}
+.cel .c03-prop-l span:last-child::after{content:' complementares'}
+.cel .tela .c03-mars{flex-direction:row;align-items:center;gap:8px;font-size:12px;letter-spacing:0}
+.cel .c03-mars b{font-size:12px!important}
+.cel .c03-mars u{width:16px;height:16px}
+.cel .c03-hab,.cel .c03-gan{font-size:19px!important}
+.cel .c03-nota.n4 b{font-size:21px}
+.cel .c03-nota.n4 span:not(.c03-n){font-size:15px}
+.cel .c03-nota.n5 p{font-size:15px;flex-direction:row;gap:6px}
+.cel .c03-nota.n5 svg.ico{width:18px;height:18px}
+
+/* ---------- 8 · consul: cápsula em pé, linha do tempo e faz / não faz empilhados ---------- */
+.cel .c03-caps{position:static;height:380px;flex-direction:column;border-radius:30px}
+.cel .c03-sg{transform:none;padding:0 24px;gap:14px;min-height:0}
+.cel .c03-sg.s1{padding:24px;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.cel .c03-sg img{height:34px}
+.cel .c03-sg div{flex-direction:row;align-items:baseline;gap:12px}
+.cel .c03-sg b{font-size:46px}
+.cel .c03-sg.s3 b{font-size:38px}
+.cel .c03-sg span:not([data-conta]){font-size:15px}
+.cel .c03-cn-baixo{position:static;display:flex;flex-direction:column;gap:34px}
+.cel .c03-tl{grid-template-columns:1fr;padding-top:0}
+.cel .c03-tl-tr{left:7px;right:auto;top:21px;bottom:auto;height:126px;width:1px;background:linear-gradient(180deg,#368A44 0 66%,var(--alerta) 66% 100%)}
+.cel .c03-tp{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:8px 0;height:42px;box-sizing:border-box}
+.cel .c03-tp i{margin:0;flex:none}
+.cel .c03-tp b{font-size:26px;min-width:64px}
+.cel .c03-tp span{font-size:15px;max-width:none}
+.cel .tela .c03-aviso{margin-top:24px;font-size:17px;padding-left:14px}
+.cel .c03-dd{grid-template-columns:1fr;gap:22px}
+.cel .c03-ev{gap:10px}
+.cel .c03-ev-im{height:200px}
+.cel .c03-s8 .c03-ev.nao .c03-ev-im img{max-width:none!important;width:933px;left:-87px;top:-156px}
+.cel .c03-s8 .c03-ev.sim .c03-ev-im img{max-width:none!important;width:882px;left:-442px;top:-131px}
+.cel .c03-ev figcaption{display:flex;align-items:center;gap:8px;font-family:var(--titulo);font-weight:600;font-size:16px;line-height:1.25}
+.cel .c03-ev figcaption svg.ico{width:18px;height:18px}
+
+/* ---------- 9 · a loja real: rota, duas tiras de fotos (uma grande e duas lado a lado), regra no fim ---------- */
+.cel .c03-loja{position:static;display:flex;flex-direction:column;gap:0}
+.cel .c03-rota{display:contents}
+.cel .tela .c03-pa{order:1;font-size:17px;padding:13px 0;gap:14px}
+.cel .c03-pa span{font-size:13px;min-width:20px}
+.cel .c03-filmes{order:2;gap:34px;margin-top:30px}
+.cel .c03-filme{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;background:none;padding:0;margin:0;align-self:stretch}
+.cel .c03-filme.nao{margin-left:0}
+.cel .c03-lado{grid-column:1/-1;writing-mode:horizontal-tb;transform:none;padding:0 0 10px;font-family:var(--titulo);font-size:16px;font-weight:600;letter-spacing:0;border-bottom:1px solid currentColor}
+.cel .c03-fr{width:auto;height:auto}
+.cel .c03-fr::before{aspect-ratio:3/4;height:auto}
+.cel .c03-fr:first-of-type{grid-column:1/-1}
+.cel .c03-fr:first-of-type::before{aspect-ratio:auto;height:240px}
+.cel .c03-in{width:100%;height:auto;aspect-ratio:3/4}
+.cel .c03-fr:not(:first-of-type) .c03-in{transform:none}
+.cel .c03-fr figcaption{position:relative;height:auto;padding:9px 0 0;background:var(--ink-2);font-size:14px}
+.cel .tela .c03-regra{order:3;margin:32px 0 0;padding-top:18px;border-top:1px solid var(--linha-cl2);font-size:28px;line-height:1.12}
+
+/* ---------- 10 · shopper: título, foto na largura toda com a jornada, números, categoria ---------- */
+.cel .tela .c03-m10{display:contents}
+.cel .c03-s10 .cab h2 br{display:inline}
+.cel .c03-s10 .cab{order:0}
+.cel .c03-f10{position:relative;order:1;left:auto;right:auto;top:auto;bottom:auto;height:300px;margin:0 -20px;flex:none}
+.cel .c03-f10::after{height:55%}
+.cel .c03-f10-cham{left:20px!important;top:104px!important;font-size:15px;padding:8px 12px 8px 10px;gap:9px}
+.cel .c03-f10-jor{left:20px;right:20px;bottom:18px;display:grid;grid-template-columns:.8fr 1fr 1fr .9fr 1.3fr;gap:8px;align-items:start;padding-top:18px}
+.cel .c03-f10-jor b{font-size:13px;line-height:1.2}
+.cel .c03-f10-jor b::before{top:-21px;width:6px;height:6px}
+.cel .c03-dados{order:2;margin-top:6px;gap:22px}
+.cel .c03-lin{grid-template-columns:104px 1fr;column-gap:8px;row-gap:8px}
+.cel .c03-lin b{font-size:42px}
+.cel .c03-lin>span{font-size:15px}
+.cel .c03-cat{order:3;margin-top:8px;padding-top:18px;gap:12px}
+.cel .c03-cat-r{font-size:14px}
+.cel .c03-div{grid-template-columns:76px 1fr 104px;column-gap:10px}
+.cel .c03-div>span{font-size:15px}
+.cel .c03-div b{font-size:32px}
+
+/* ---------- 11 · insight: manifesto grande, três decisões em lista ---------- */
+.cel .c03-s11 .miolo{gap:0}
+.cel .c03-s11 h2.c03-man{font-size:40px!important;line-height:1.08!important;letter-spacing:-.02em;margin-top:18px}
+.cel .c03-a{padding:0 7px;margin-left:-7px}
+.cel .c03-pi{grid-template-columns:1fr;margin:44px 0 6px;padding-top:0}
+.cel .c03-pi>p{font-size:17px;padding:15px 0;margin:0;border-right:0;border-bottom:1px solid var(--linha-cl2)}
+/* ===== m04 · celular em pé, telas 12 a 17 (s04a, s04b, s04c) =====
+   Largura útil de referência: 350 px (390 − 2 × 20). Tudo começa com .cel para não tocar no desktop e no PDF. */
+
+/* ---------- 12 · três camadas ---------- */
+.cel .c4a-t12 .c4a-sis{position:static;display:flex;flex-direction:column;gap:0}
+.cel .c4a-t12 .c4a-heroi12{position:static;width:100%;height:auto;aspect-ratio:1600/1333;max-height:300px;object-fit:contain;margin:-6px 0 6px}
+.cel .c4a-t12 .c4a-rt{position:static;left:auto;right:auto;top:auto!important;gap:4px;padding:14px 0 15px;border-top:1px solid var(--linha-cl2)}
+.cel .c4a-t12 .c4a-ld{display:none}
+.cel .c4a-t12 .c4a-rt b{font-size:21px}
+.cel .c4a-t12 .c4a-rt span{font-size:15px;line-height:1.4}
+.cel .c4a-t12 .c4a-gt{position:static;left:auto;right:auto;top:auto;margin-top:10px;gap:16px;padding-top:20px;border-top:1px solid var(--paper)}
+.cel .c4a-t12 .c4a-gt-r{grid-template-columns:118px 1fr;column-gap:14px;row-gap:7px}
+.cel .c4a-t12 .c4a-gt-r span{font-size:14px}
+.cel .c4a-t12 .c4a-gt-r em{font-size:14px}
+
+/* ---------- 13 · jornada: o corredor vira duas prateleiras empilhadas, chamadas reposicionadas ---------- */
+/* cena original 1600 × 400; corte em x = 730: a metade da direita desce para a segunda fileira e a cena encolhe a 350 px */
+.cel .c4a-t13 .c4a-j{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:350px;max-width:100%;padding-top:648px;margin-top:6px}
+.cel .c4a-t13 .c4a-j>.c4a-cena{position:absolute;left:0;right:auto;top:44px;width:720px;height:400px;transform:scale(.4861);transform-origin:0 0}
+.cel .c4a-t13 .c4a-cena>:is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(11),:nth-child(12),:nth-child(13),:nth-child(15),:nth-child(16),:nth-child(18),:nth-child(20),:nth-child(21)){translate:-730px 617px}
+.cel .c4a-t13 .c4a-chao{left:-20px;right:-20px}
+.cel .c4a-t13 .c4a-cena::after{content:'';position:absolute;left:-20px;right:-20px;top:1016px;height:2px;background:var(--ink)}
+.cel .c4a-t13 .c4a-chao{height:2px}
+/* chamadas: fonte de leitura, posição na grade do celular */
+.cel .c4a-t13 .c4a-co{gap:1px;padding-left:7px}
+.cel .c4a-t13 .c4a-co b{font-size:14px;line-height:1.2}
+.cel .c4a-t13 .c4a-co small{font-size:12px;line-height:1.25;opacity:.62}
+/* 1 testeira · 2 cartão · 3 painel · 4 placa · 5 porta-cartão no aparelho · 6 régua · 7 saia · 8 apoio · 9 stopper */
+.cel .c4a-t13 .c4a-fio:nth-of-type(1){left:112px!important;top:32px!important;height:34px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(1){left:112px!important;top:0!important}
+.cel .c4a-t13 .c4a-fio:nth-of-type(2){left:202px!important;top:32px!important;height:114px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(2){left:202px!important;top:0!important}
+.cel .c4a-t13 .c4a-fio:nth-of-type(3){left:62px!important;top:332px!important;height:40px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(3){left:62px!important;top:300px!important}
+.cel .c4a-t13 .c4a-fio:nth-of-type(4){left:217px!important;top:332px!important;height:40px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(4){left:217px!important;top:300px!important}
+.cel .c4a-t13 .c4a-fio:nth-of-type(5){left:216px!important;top:166px!important;height:84px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(5){left:216px!important;top:250px!important;transform:translateX(-100%)!important;padding:0 7px 0 0;text-align:right;align-items:flex-end}
+.cel .c4a-t13 .c4a-fio:nth-of-type(6){left:326px!important;top:150px!important;height:100px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(6){left:326px!important;top:250px!important;transform:translateX(-100%)!important;padding:0 7px 0 0;text-align:right;align-items:flex-end}
+.cel .c4a-t13 .c4a-fio:nth-of-type(7){left:72px!important;top:534px!important;height:16px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(7){left:72px!important;top:550px!important}
+.cel .c4a-t13 .c4a-fio:nth-of-type(8){left:186px!important;top:462px!important;height:128px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(8){left:186px!important;top:590px!important;transform:translateX(-100%)!important;padding:0 7px 0 0;text-align:right;align-items:flex-end}
+.cel .c4a-t13 .c4a-fio:nth-of-type(9){left:314px!important;top:458px!important;height:92px!important}
+.cel .c4a-t13 .c4a-co:nth-of-type(9){left:314px!important;top:550px!important}
+/* momentos: 3 × 2 */
+.cel .c4a-t13 .c4a-j>.c4a-trilha{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px;border-top:0;padding-top:0}
+.cel .c4a-t13 .c4a-anda{display:none}
+.cel .c4a-t13 .c4a-trilha span{font-size:15px;padding-top:8px;border-top:2px solid var(--ink)}
+.cel .c4a-t13 .c4a-trilha span::before{display:none}
+
+/* ---------- 14 · de/para: cada linha é foto de hoje → peça do sistema ---------- */
+.cel .c4a-t14 .c4a-dp{position:static;display:grid;grid-template-columns:1fr 22px 1fr;column-gap:8px;row-gap:0;padding-top:0}
+.cel .c4a-t14 .c4a-dp::after{content:'No sistema';grid-row:1;grid-column:3;font-size:13px;font-weight:500;opacity:.6;padding-bottom:12px}
+.cel .c4a-t14 .c4a-dp>.c4a-dp-h{opacity:.6!important;position:static;grid-row:1;grid-column:1;font-size:13px;padding-bottom:12px}
+.cel .c4a-t14 .c4a-col{display:contents}
+.cel .c4a-t14 .c4a-col figure{padding-bottom:20px}
+.cel .c4a-t14 .c4a-hj{grid-column:1}
+.cel .c4a-t14 .c4a-ss{grid-column:3}
+.cel .c4a-t14 .c4a-hj div{height:128px}
+.cel .c4a-t14 .c4a-ss div{height:128px;padding-bottom:4px}
+.cel .c4a-t14 .c4a-col figcaption{font-size:15px;line-height:1.25;padding-top:8px}
+.cel .c4a-t14 .c4a-hj figcaption{font-size:14px}
+.cel .c4a-t14 .c4a-desce{grid-column:2;align-self:start;justify-self:center;height:22px;margin:53px 0 0;rotate:-90deg}
+
+/* ---------- 15 · Brastemp ---------- */
+.cel .c04b-bt .c04b-col{position:static;width:auto}
+.cel .c04b-bt .c04b-col .c04b-lg{height:22px}
+.cel .c04b-bt .c04b-col h2{margin:16px 0 24px}
+.cel .c04b-bt .c04b-st{margin-bottom:26px}
+.cel .c04b-bt .c04b-st:last-child{margin-bottom:6px}
+.cel .c04b-bt .c04b-n{font-size:56px}
+.cel .c04b-bt .c04b-l{font-size:15px}
+.cel .c04b-bt .c04b-amb{position:relative;left:auto;top:auto;width:auto;height:250px;margin:0 -20px}
+.cel .c04b-bt .c04b-loja{position:static;left:auto;top:auto;width:auto;height:auto;margin:-22px -20px 0;padding:28px 20px 6px;display:flex;flex-direction:column;overflow:visible}
+.cel .c04b-bt .c04b-loja>*{position:static!important;left:auto;top:auto!important}
+.cel .c04b-bt .c04b-cena{width:auto;height:220px}
+.cel .c04b-bt .c04b-lista{width:auto;margin:20px 0 34px}
+.cel .c04b-bt .c04b-lista:last-child{margin-bottom:8px}
+.cel .c04b-bt .c04b-lista h3{font-size:20px;padding-bottom:10px}
+.cel .c04b-bt .c04b-lista li{padding:12px 0}
+.cel .c04b-bt .c04b-lista li b{font-size:16px}
+.cel .c04b-bt .c04b-lista li span{font-size:15px}
+.cel .c04b-bt .fonte{left:auto;right:auto;margin:-22px -20px -26px;padding:4px 20px 26px;background:#f3f1ed;opacity:1;color:rgba(29,29,27,.6)}
+
+/* ---------- 16 · Consul ---------- */
+.cel .c04b-cn .c04b-tit{position:static;width:auto;gap:16px}
+.cel .c04b-cn .c04b-tit img{height:22px}
+.cel .c04b-cn .c04b-foto{position:relative;left:auto;top:auto;width:auto;height:150px;border-radius:75px}
+.cel .c04b-cn .c04b-dados{position:static;width:auto;height:auto;display:grid;grid-template-columns:136px 1fr;column-gap:22px;row-gap:22px;align-items:center;margin-top:4px}
+.cel .c04b-cn .c04b-don{width:136px;height:136px}
+.cel .c04b-cn .c04b-don svg{width:116px;height:116px}
+.cel .c04b-cn .c04b-leg{margin:0;gap:10px}
+.cel .c04b-cn .c04b-leg>div{grid-template-columns:1fr;row-gap:2px;padding-top:7px}
+.cel .c04b-cn .c04b-leg b{font-size:34px}
+.cel .c04b-cn .c04b-leg>div>span{font-size:15px}
+.cel .c04b-cn .c04b-av{text-wrap:pretty;grid-column:1/-1;margin:0;max-width:none;font-size:15px}
+.cel .c04b-cn .c04b-zt{position:static;left:auto!important;top:auto;font-size:18px;margin:14px 0 -10px;display:flex;flex-direction:column;gap:3px}
+.cel .c04b-cn .c04b-zt em{margin:0;font-size:14px}
+.cel .c04b-cn .c04b-jan{position:relative;left:auto!important;top:auto!important;width:auto!important;height:236px!important;border-radius:20px}
+
+/* ---------- 17 · perfis e canais ---------- */
+.cel .c4c-t17 .c4c-k{position:static;display:flex;flex-direction:column;gap:34px}
+.cel .c4c-t17 .c4c-perfis{grid-template-rows:auto auto;gap:20px 14px}
+.cel .c4c-t17 .c4c-ft{flex:none;height:112px}
+.cel .c4c-t17 .c4c-pf figcaption{font-size:15px;padding-top:8px;margin-top:8px}
+.cel .c4c-t17 .c4c-tot b{font-size:56px}
+.cel .c4c-t17 .c4c-tot span{font-size:17px}
+.cel .c4c-t17 .c4c-tot small{font-size:14px}
+/* treemap deitado para o celular: KA em cima, o resto embaixo; área continua proporcional às lojas */
+.cel .c4c-t17 .c4c-tm{grid-template-columns:1fr;grid-template-rows:622fr 450fr;height:380px;flex:none;margin:20px 0 12px}
+.cel .c4c-t17 .c4c-ka{display:grid;grid-template-columns:305fr 316fr;grid-template-rows:auto 260fr 56fr;gap:3px}
+.cel .c4c-t17 .c4c-ka-h{grid-column:1/-1;padding:8px 12px!important}
+.cel .c4c-t17 .c4c-ka-h b{font-size:17px}
+.cel .c4c-t17 .c4c-ka-h span{font-size:26px!important}
+.cel .c4c-t17 .c4c-ka-h em{font-size:13px}
+.cel .c4c-t17 .c4c-ka .c4c-rd:nth-child(2){grid-row:2/4;grid-column:1}
+.cel .c4c-t17 .c4c-ka .c4c-rd:nth-child(3){grid-row:2;grid-column:2}
+.cel .c4c-t17 .c4c-ka .c4c-rd:nth-child(4){grid-row:3;grid-column:2}
+.cel .c4c-t17 .c4c-rd figcaption{left:10px;right:10px;bottom:8px}
+.cel .c4c-t17 .c4c-rd figcaption b{font-size:14px!important;white-space:nowrap}
+.cel .c4c-t17 .c4c-ka .c4c-rd:nth-child(3) figcaption b{font-size:13px!important}
+.cel .c4c-t17 .c4c-ka .c4c-rd:nth-child(3) figcaption span{font-size:20px!important}
+.cel .c4c-t17 .c4c-vt::after{background:rgba(10,12,14,.62)}
+.cel .c4c-t17 .c4c-rd figcaption span{font-size:22px!important}
+.cel .c4c-t17 .c4c-ka .c4c-rd:last-child figcaption{bottom:5px}
+.cel .c4c-t17 .c4c-ka .c4c-rd:last-child figcaption b{font-size:13px!important}
+.cel .c4c-t17 .c4c-ka .c4c-rd:last-child figcaption span{font-size:16px!important}
+.cel .c4c-t17 .c4c-tm-d{grid-template-rows:1fr;grid-template-columns:342fr 108fr}
+.cel .c4c-t17 .c4c-tm-b{grid-template-columns:1fr;grid-template-rows:78fr 30fr}
+.cel .c4c-t17 .c4c-tm-d>.c4c-bl{padding:12px}
+.cel .c4c-t17 .c4c-tm-d>.c4c-bl b{font-size:17px}
+.cel .c4c-t17 .c4c-tm-d>.c4c-bl span{font-size:32px}
+.cel .c4c-t17 .c4c-tm-d>.c4c-bl .c4c-redes{font-size:13px;margin-top:6px;max-width:190px}
+.cel .c4c-t17 .c4c-bl em{font-size:12px}
+.cel .c4c-t17 .c4c-tm-b .c4c-bl{padding:8px 9px}
+.cel .c4c-t17 .c4c-tm-b .c4c-bl b{font-size:14px}
+.cel .c4c-t17 .c4c-tm-b .c4c-bl span{font-size:20px}
+.cel .c4c-t17 .c4c-tm-b .c4c-redes{font-size:12px}
+.cel .c4c-t17 .c4c-vt figcaption{left:6px;right:4px;bottom:4px;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:4px}
+.cel .c4c-t17 .c4c-vt figcaption b{font-size:12px!important}
+.cel .c4c-t17 .c4c-vt figcaption span{font-size:15px!important}
+.cel .c4c-t17 .c4c-vt figcaption em{font-size:12px!important;flex-basis:100%;line-height:1.1}
+.cel .c4c-t17 .c4c-nota{font-size:15px;gap:12px}
+/* ===== celular em pé · capítulo 4, slides 18 a 20 (s05-engenharia) =====
+   Só vale com .cel na frente: desktop e PDF não mudam. A tela tem 350 px úteis (390 − 2 × 20). */
+
+/* ---------- 18 · vista explodida e troca ---------- */
+.cel .c05-tf{display:flex;flex-direction:column;gap:30px;margin-top:0}
+.cel .c05-tf-l{gap:14px}
+.cel .c05-ex-s{width:100%;aspect-ratio:3/2}
+.cel .c05-bom{align-self:stretch;width:100%;font-size:14px}
+.cel .c05-bom td{padding:6px 8px;height:34px}
+.cel .c05-bom td:first-child{width:34px}
+.cel .c05-bom td:nth-child(3){width:52px;font-size:13px}
+.cel .c05-bom td:last-child{width:84px}
+.cel .c05-fx{gap:30px}
+/* troca: três passos empilhados, render à esquerda e o gesto à direita */
+.cel .c05-tr-fs{grid-template-columns:1fr;gap:0;margin-top:10px}
+.cel .c05-tr-f{display:grid;grid-template-columns:150px 1fr;align-items:center;column-gap:16px;padding:8px 0;border-top:1px solid var(--linha-cl2)}
+.cel .c05-tr-f:last-child{border-bottom:1px solid var(--linha-cl2)}
+.cel .c05-tr-s{aspect-ratio:3/2}
+.cel .c05-tr-f>span{border-top:0;padding-top:0;font-size:16px;color:var(--paper)}
+.cel .c05-tr-f>span b{display:block;font-size:13px;margin:0 0 2px}
+/* fixação */
+.cel .c05-fix li{grid-template-columns:30px 1fr auto;padding:10px 0}
+.cel .c05-fix li b{font-size:17px}
+.cel .c05-fix li span{font-size:13px}
+.cel .c05-nunca{font-size:14px;gap:6px 14px;margin-top:14px}
+.cel .c05-nunca b{flex:0 0 100%}
+.cel .c05-ence{gap:18px;align-items:center}
+.cel .c05-ence-f{width:90px;height:138px}
+.cel .c05-ence-f img{width:565px;max-width:none!important;left:-125px;top:-447px}
+.cel .c05-ence p{font-size:15px;padding:0}
+
+/* ---------- 19 · instalação, fichas, materiais, testes ---------- */
+/* ordem de leitura: tempo de instalação, fichas das peças, materiais, testes */
+.cel .c05-if{display:flex;flex-direction:column;gap:30px;margin-top:0}
+.cel .c05-dir{display:contents}
+.cel .c05-inst{order:1}
+.cel .c05-if::before{order:2;content:'Fichas das peças';font:500 17px/1.25 var(--corpo);margin-bottom:-22px}
+.cel .c05-if::after{order:2;content:'9 folhas · deslize para o lado';font-size:13px;color:rgba(17,17,17,.6);margin-bottom:-18px}
+.cel .c05-fi{order:3}
+.cel .c05-mat{order:4}
+.cel .c05-tst{order:5}
+
+.cel .c05-inst-n{grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px}
+.cel .c05-inst-n h3{grid-column:1/-1;margin-bottom:6px}
+.cel .c05-inst-n b{font-size:52px}
+.cel .c05-inst-n b small{font-size:14px}
+.cel .c05-inst-l{font-size:14px}
+.cel .c05-inst-bar{height:16px;margin-top:14px}
+/* rótulos da barra em duas alturas, para não encostarem */
+.cel .c05-inst-lg{margin-top:6px;height:38px;align-items:flex-start}
+.cel .c05-inst-lg span{font-size:12.5px;overflow:visible}
+.cel .c05-inst-lg span:nth-child(even){padding-top:18px}
+.cel .c05-inst-lg .fg{padding-top:0!important}
+
+/* as 9 fichas: faixa com encaixe por folha, todas ao alcance sem as abas */
+.cel .c05-fi{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:0 20px 12px;scrollbar-width:none}
+.cel .c05-fi::-webkit-scrollbar{display:none}
+.cel .c05-fi .abas-bts{display:none}
+.cel .c05-fi .c05-fp{display:grid!important;grid-template-rows:250px auto;flex:0 0 calc(100vw - 60px);height:auto;scroll-snap-align:start;border:1.5px solid var(--ink);background:#fff;position:relative}
+.cel .c05-fi .c05-fp::before{content:'';position:absolute;inset:6px;border:.6px solid var(--ink);pointer-events:none}
+.cel .c05-fp-d{padding:16px 14px 10px;display:flex;align-items:center}
+.cel .c05-fp-d svg.dt{height:100%}
+/* desenho escalado à largura: os textos crescem na proporção inversa da escala de cada folha,
+   para ficarem com ~10,5 px na tela (--k = unidades do desenho por px) */
+.cel .c05-fi>.c05-fp:nth-child(2){--k:2.6}
+.cel .c05-fi>.c05-fp:nth-child(3){--k:1.78}
+.cel .c05-fi>.c05-fp:nth-child(4){--k:2.58}
+.cel .c05-fi>.c05-fp:nth-child(5){--k:1.94}
+.cel .c05-fi>.c05-fp:nth-child(6){--k:2.6}
+.cel .c05-fi>.c05-fp:nth-child(7){--k:1.88}
+.cel .c05-fi>.c05-fp:nth-child(8){--k:1.74}
+.cel .c05-fi>.c05-fp:nth-child(9){--k:1.67}
+.cel .c05-fi>.c05-fp:nth-child(10){--k:1.87}
+.cel .c05-fp-d svg text{font-size:calc(10.5px * var(--k))!important;letter-spacing:0!important}
+/* cota de espessura sob o perfil: desce o que o texto maior cresceu, para não tocar a seta */
+.cel .c05-fp-d svg text:is([y="196.6"],[y="361.0"],[y="163.0"],[y="355.0"],[y="184.2"],[y="309.8"],[y="335.0"]){transform:translateY(calc((10.5px * var(--k) - 11px) * .75))}
+/* "área de marca": a caixa cresce até caber o rótulo, dentro do contorno da peça */
+.cel .c05-fp-d svg text[style*="9px"]{font-weight:600}
+.cel .c05-fi>.c05-fp:nth-child(2) svg rect.fa{width:250px}
+.cel .c05-fi>.c05-fp:nth-child(4) svg rect.fa{width:224px}
+.cel .c05-fi>.c05-fp:nth-child(5) svg rect.fa{width:158px}
+.cel .c05-fi>.c05-fp:nth-child(5) svg text[style*="9px"]{font-size:19px!important}
+.cel .c05-fi>.c05-fp:nth-child(7) svg rect.fa{width:185px}
+.cel .c05-fi>.c05-fp:nth-child(9) svg rect.fa{width:154px}
+/* placa vertical (P02): peça estreita, o rótulo corre na vertical dentro de uma faixa de marca */
+.cel .c05-fi>.c05-fp:nth-child(3) svg rect.fa{height:200px}
+.cel .c05-fi>.c05-fp:nth-child(3) svg text[style*="9px"]{transform-origin:52px 87px;transform:translate(10px,-12px) rotate(90deg)}
+/* vista lateral (P07): rótulos afastados para não se cruzarem com o texto maior */
+.cel .c05-fp-d svg text[y="288.0"]{text-anchor:end;transform:translateX(476px)}
+.cel .c05-fp-d svg text[y="204.0"]{text-anchor:end;transform:translate(-20px,10px)}
+.cel .c05-fp-d svg text[y="113.9"]{transform:translateY(7px)}
+/* a nota corrida no pé do desenho não cabe na largura: sai do desenho e entra no carimbo, com o mesmo texto */
+.cel .c05-fp-d svg text[x="30.0"]{display:none}
+.cel .c05-carimbo::after{grid-column:1/-1;padding:9px 10px;border-top:.6px solid var(--ink);font-size:12.5px;line-height:1.35;color:rgba(17,17,17,.75)}
+.cel .c05-fi>.c05-fp:nth-child(2) .c05-carimbo::after{content:'ACM 3 mm fosco + perfil de alumínio · clip traseiro na estrutura existente'}
+.cel .c05-fi>.c05-fp:nth-child(3) .c05-carimbo::after{content:'ACM 3 mm fosco'}
+.cel .c05-fi>.c05-fp:nth-child(4) .c05-carimbo::after{content:'600 × 80 × 22 + expansão 110 × 100 para o QR (75 × 75 mm)'}
+.cel .c05-fi>.c05-fp:nth-child(5) .c05-carimbo::after{content:'2 módulos de 600 × 900'}
+.cel .c05-fi>.c05-fp:nth-child(6) .c05-carimbo::after{content:'Saia não portante: cor e padrão, sem logo perto do chão'}
+.cel .c05-fi>.c05-fp:nth-child(7) .c05-carimbo::after{content:'Corpo PETG 2 mm · janela fosca antirreflexo'}
+.cel .c05-fi>.c05-fp:nth-child(9) .c05-carimbo::after{content:'Stopper rígido com QR'}
+.cel .c05-fi>.c05-fp:nth-child(10) .c05-carimbo::after{content:'Cartão PET 0,5-0,75 mm · chanfro de orientação'}
+/* carimbo em 2 × 2 */
+.cel .c05-carimbo{grid-template-columns:1fr 1fr;margin:0 6px 6px}
+.cel .c05-carimbo>div{padding:9px 10px;gap:3px}
+.cel .c05-carimbo>div:first-child{grid-column:1/-1;border-left:0}
+.cel .c05-carimbo>div:nth-child(2){border-left:0}
+.cel .c05-carimbo>div:nth-child(n+2){border-top:.6px solid var(--ink)}
+.cel .c05-carimbo>div:nth-child(4){border-left:0;grid-column:1/-1}
+.cel .c05-cb-top{font-size:12px}
+.cel .c05-cod{font-size:12px}
+.cel .c05-carimbo h3{font-size:16px}
+.cel .c05-carimbo p,.cel .c05-cb-c>span,.cel .c05-cb-c em{font-size:12.5px}
+.cel .c05-cb-c b{font-size:15px}
+
+/* materiais e testes */
+.cel .c05-mt{grid-template-columns:1fr auto;height:auto;padding:8px 34px 8px 0;column-gap:12px}
+.cel .c05-mt b{font-size:16px}
+.cel .c05-mt span{font-size:13px}
+.cel svg.c05-sec{height:40px}
+.cel .c05-tst td{font-size:15px;padding:8px 0;vertical-align:baseline}
+.cel .c05-tst td:last-child{font-size:13px;padding-left:12px}
+
+/* ---------- 20 · eficiência de produção ---------- */
+.cel .c05-ef{display:flex;flex-direction:column;align-items:stretch;gap:30px;margin-top:0}
+/* matriz: coluna de nomes 132 px, 6 colunas de medida */
+.cel .c05-mx{grid-template-columns:132px repeat(6,1fr);grid-template-rows:26px repeat(8,26px);margin-top:12px}
+.cel .c05-mx>b{font-size:12px}
+.cel .c05-mx>span{font-size:13px}
+.cel .c05-mx>.c05-mx-hl,.cel .c05-mx>.c05-mx-hl2{width:calc((100% - 132px)/6 - 4px)}
+.cel .c05-mx>.c05-mx-hl{left:calc(132px + (100% - 132px)/6*3 + 2px)}
+.cel .c05-mx>.c05-mx-hl2{left:calc(132px + (100% - 132px)/6 + 2px)}
+.cel .c05-fam-n{gap:40px;margin-top:16px;padding-top:14px}
+.cel .c05-fam-n b{font-size:44px}
+.cel .c05-fam-n span{font-size:13px}
+.cel .c05-nest-s{width:100%;aspect-ratio:8/5;margin-top:12px}
+.cel .c05-nest-s>img{object-fit:cover}
+.cel .c05-kpi{padding-top:0;gap:16px}
+.cel .c05-k1 .k-num{font-size:56px;line-height:1}
+.cel .c05-k1 span{font-size:15px}
+.cel .c05-k2-l{font-size:13px}
+.cel .c05-k3 b,.cel .c05-k3 span{font-size:16px}
+/* seis situações em 2 colunas */
+.cel .c05-cenas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:18px;margin-top:0}
+.cel .c05-cenas-r{margin-bottom:-6px}
+.cel .c05-cn-s{aspect-ratio:3/2}
+.cel .c05-cn-s>img{object-fit:cover}
+.cel .c05-cn figcaption{flex-direction:column;gap:1px;padding-top:6px}
+.cel .c05-cn figcaption b{font-size:15px}
+.cel .c05-cn figcaption span{font-size:12.5px}
+/* portões: 2 linhas de 3 */
+.cel .c05-gates{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:0}
+.cel .c05-gates ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px;border-top:0}
+.cel .c05-gates li{font-size:15px;border-top:.6px solid var(--ink);padding:8px 8px 0 0}
+.cel .c05-gates li::before{font-size:12px}
+/* ===== celular em pé · telas 21 a 23 (s06: QR na régua, ClickLab no Magalu, LED que volta sozinha) ===== */
+
+/* ---------- 21 · aponte a câmera ----------
+   ordem: render da régua > QR grande e legível (detalhe A) > celular com a vitrine ao lado da chamada > altura de leitura */
+.cel .c06-t21 .c06-ap{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:0;margin-top:0;align-items:center}
+.cel .c06-t21 .c06-regua,.cel .c06-t21 .c06-det{display:contents}
+.cel .c06-t21 .c06-rg-s{grid-column:1/-1;order:1;width:100%;max-width:none;margin:0 0 6px}
+/* QR em 196 px = 4 px por módulo (49 módulos com a margem), leitura limpa na tela do aparelho */
+.cel .c06-t21 svg.c06-dq{grid-column:1/-1;grid-row:auto;order:2;width:326.67px;max-width:none;height:auto;justify-self:center;margin-left:-14px}
+.cel .c06-t21 .c06-det-t{grid-column:1/-1;order:3;padding:12px 0 0;font-size:13px;text-align:center;text-wrap:balance;color:rgba(17,17,17,.62)}
+.cel .c06-t21 .c06-cel{order:4;zoom:.64;margin:34px 0 0}
+.cel .c06-t21 .c06-chama{order:5;align-self:center;margin-top:20px;padding:18px 0 0;border-top:.6px solid var(--linha-2);font-size:19px;line-height:1.32}
+.cel .c06-t21 .c06-chama b{display:block;font-family:var(--titulo);font-weight:600;font-size:22px;line-height:1.15;margin-bottom:6px}
+.cel .c06-t21 .c06-alt{grid-column:1/-1;order:6;margin-top:34px;padding-top:4px;border-top:.6px solid var(--linha-2);display:flex;justify-content:center}
+.cel .c06-t21 svg.c06-el{width:300px;max-width:100%}
+.cel .c06-t21 svg.c06-el .dm{font-size:14px}
+.cel .c06-t21 svg.c06-el .nt{font-size:13.5px}
+
+/* ---------- 22 · ClickLab no Magazine Luiza ----------
+   o navegador vira a página de celular do Magalu (cabeçalho com busca embaixo, descrição em coluna);
+   o bloco da direita desce para depois da simulação */
+.cel .c06m .c06m-nav{position:relative;left:auto;top:auto;width:100%;height:auto;border-radius:10px;box-shadow:0 24px 40px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.cel .c06m .c06m-barra{height:30px;gap:6px;padding:0 10px}
+.cel .c06m .c06m-barra>i{width:8px;height:8px}
+.cel .c06m .c06m-url{margin-left:8px;font-size:12px;height:20px;line-height:20px;padding:0 9px}
+.cel .c06m .c06m-vp{height:auto;overflow:visible}
+.cel .c06m .c06m-hd{position:relative;height:auto;flex-wrap:wrap;gap:10px 0;justify-content:space-between;padding:12px 14px 12px}
+.cel .c06m .c06m-logo{font-size:22px}
+.cel .c06m .c06m-ics{gap:14px}
+.cel .c06m .c06m-busca{order:3;flex:0 0 100%;height:34px;font-size:13px}
+.cel .c06m .c06m-pg{position:static;transform:none!important;padding:10px;gap:10px}
+/* o cartão de compra fica acima da dobra: na rolagem até a descrição ele já saiu da tela */
+.cel .c06m .c06m-prod{display:none}
+.cel .c06m .c06m-card{padding:14px 12px}
+.cel .c06m .c06m-desc h5{font-size:15px;margin-bottom:10px}
+.cel .c06m .c06m-hero{height:236px}
+.cel .c06m .c06m-hero>img{object-position:62% 50%}
+.cel .c06m .c06m-hero::after{background:linear-gradient(90deg,rgba(18,14,10,.82),rgba(18,14,10,.45) 55%,rgba(18,14,10,.1)),linear-gradient(0deg,rgba(18,14,10,.65),rgba(18,14,10,0) 34%)}
+.cel .c06m .c06m-hero-t{left:16px;top:18px;width:auto;right:16px}
+.cel .c06m .c06m-hero-t img{width:88px;margin-bottom:16px}
+.cel .c06m .c06m-hero-t b{font-size:20px;white-space:normal;max-width:210px}
+.cel .c06m .c06m-hero-t span{font-size:13px;max-width:200px}
+.cel .c06m .c06m-play{left:16px;right:16px;bottom:12px;font-size:12px;gap:10px}
+.cel .c06m .c06m-tiles{grid-template-columns:1fr;gap:8px}
+.cel .c06m .c06m-tiles figure{grid-template-columns:92px 1fr;gap:14px}
+.cel .c06m .c06m-tiles img{width:92px;height:92px}
+.cel .c06m .c06m-tiles figcaption{font-size:14px;line-height:1.3;padding-right:12px}
+.cel .c06m .c06m-tiles figcaption b{font-size:26px;margin-bottom:4px}
+.cel .c06m .c06m-tiles sup{font-size:12px;line-height:0}
+
+.cel .c06m .c06m-lado{position:static;left:auto;right:auto;top:auto;gap:28px;margin-top:6px}
+.cel .c06m .c06m-nota{font-size:17px;line-height:1.42;padding-top:18px}
+.cel .c06m .c06m-nota>i{display:none}
+.cel .c06m .c06m-med h3{font-size:15px;margin-bottom:4px}
+.cel .c06m .c06m-med ul{column-gap:18px}
+.cel .c06m .c06m-med li{font-size:15px;line-height:1.3}
+.cel .c06m .c06-bar{grid-template-columns:136px 1fr}
+.cel .c06m .c06m-bars .c06-bar>b{font-size:36px}
+.cel .c06m .c06-bar>span{font-size:15px}
+.cel .c06m .c06-pe{font-size:12.5px}
+
+/* ---------- 23 · tela de LED que volta sozinha ----------
+   a tela inteira (860 de largura) entra na largura do aparelho; selo e barra crescem antes da escala para continuar legíveis */
+.cel .c06b .c06b-palco{position:relative;left:auto;top:auto;width:860px;zoom:.407}
+.cel .c06b .c06b-tela{box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 1px #2c2c2c}
+.cel .c06b .c06b-logo{width:250px;right:44px;bottom:60px}
+.cel .c06b .c06b-st{left:40px;bottom:46px;height:auto}
+.cel .c06b .c06b-chip{gap:14px;padding:12px 22px;font-size:26px;letter-spacing:.1em}
+.cel .c06b .c06b-chip i{width:16px;height:16px}
+.cel .c06b .c06b-prog{height:10px}
+.cel .c06b .c06b-info{position:static;left:auto;right:auto;top:auto;gap:30px;margin-top:6px}
+.cel .c06b .c06b-graf{width:100%}
+.cel .c06b .c06b-tr{font-size:17px;letter-spacing:.06em}
+.cel .c06b .c06b-mk text{font-size:19px}
+.cel .c06b .c06b-led{opacity:.45}
+.cel .c06b .c06b-zero{gap:20px;padding-top:22px}
+.cel .c06b .c06b-zero b{font-size:84px}
+.cel .c06b .c06b-zero strong{font-size:22px;line-height:1.15}
+.cel .c06b .c06b-zero span{font-size:15px;line-height:1.4}
+
+/* aparelhos mais estreitos que 390 px: a tela de LED e o celular encolhem junto */
+@media (max-width:384px){
+  .cel .c06b .c06b-palco{zoom:.372}
+}
+/* ===== celular em pé · capítulo 6 · execução (s07): telas 24 a 27 ===== */
+
+/* títulos sem palavra sozinha na última linha */
+.cel .c07-t23 .cab h2,.cel .c07-t24 .cab h2,.cel .c07-t25 .cab h2{text-wrap:balance}
+
+/* ---------- 24 · implantação: dezembro, seis respostas, semanas, lojas por canal ---------- */
+.cel .c07-t23 .c07-pl{position:relative;left:auto;right:auto;top:auto;height:auto;display:grid;grid-template-columns:96px 1fr;column-gap:0;align-items:start}
+.cel .c07-pl>*{position:relative!important;left:auto!important;right:auto!important;top:auto!important;grid-column:1/-1}
+.cel .c07-pl .c07-quebra,.cel .c07-pl .c07-funil,.cel .c07-pl .c07-exr{display:none}
+
+/* dezembro: eixo com quatro marcos */
+.cel .c07-pl .c07-exl{grid-row:1;width:100%;margin-top:58px;height:1.5px}
+.cel .c07-pl .c07-ms{grid-row:1;height:48px;justify-self:start}
+.cel .c07-pl .c07-m2{margin-left:29%}
+.cel .c07-pl .c07-m3{margin-left:57%}
+.cel .c07-pl .c07-m4{margin-left:100%}
+.cel .c07-pl .c07-ms b{font-size:18px}
+.cel .c07-pl .c07-ms span{font-size:13px}
+.cel .c07-pl .c07-pt{grid-row:1;margin-top:54px;justify-self:start}
+.cel .c07-pl .c07-pt[style*="left:130px"]{margin-left:calc(29% - 5px)}
+.cel .c07-pl .c07-ptf{margin-left:calc(100% - 10px)}
+.cel .c07-pl .c07-faixa{grid-row:1;margin-top:55px;margin-left:calc(57% - 26px);width:52px}
+/* fio que liga o 04/12 às seis respostas */
+.cel .c07-pl .c07-chave{grid-row:1/3;margin:66px 0 0 4px;width:1px;height:calc(100% - 80px)}
+.cel .c07-pl .c07-dec{grid-row:2;width:auto;margin:22px 0 0 28px;column-gap:20px}
+.cel .c07-dec li{font-size:15px;padding:12px 0 13px}
+
+/* após aprovação: gantt compacto, rótulo ao lado da barra */
+.cel .c07-pl .c07-apos{grid-row:3;margin-top:44px;font-size:17px}
+.cel .c07-pl .c07-sem{grid-row:4;width:100%;height:26px;margin-top:12px;border-bottom:1.5px solid var(--ink)}
+.cel .c07-sem span{font-size:12px}
+.cel .c07-pl .c07-grade{grid-row:5/9;width:100%;height:auto;align-self:stretch}
+.cel .c07-grade i:nth-child(2){left:25%!important}.cel .c07-grade i:nth-child(3){left:50%!important}.cel .c07-grade i:nth-child(4){left:75%!important}
+.cel .c07-pl .c07-bar{height:30px;margin-top:12px;padding:0 9px}
+.cel .c07-pl .c07-b1{grid-row:5;margin-top:16px;margin-left:0;width:18.8%}
+.cel .c07-pl .c07-b2{grid-row:6;margin-left:18.8%;width:18.8%;justify-content:center}
+.cel .c07-pl .c07-b3{grid-row:7;margin-left:37.5%;width:22.5%}
+.cel .c07-pl .c07-b4{grid-row:8;margin-left:57.5%;width:40%;padding:0}
+.cel .c07-pl .c07-b1 b,.cel .c07-pl .c07-b2 b,.cel .c07-pl .c07-b3 b{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);color:var(--ink);font-size:15px}
+.cel .c07-pil{gap:5px}
+.cel .c07-pil i{width:7px;height:7px}
+.cel .c07-b4 span{font-size:15px}
+.cel .c07-pl .c07-ondas{grid-row:8;margin-top:12px;width:calc(57.5% - 10px);line-height:30px;font-size:14px}
+
+/* base de lojas: o número grande abre o bloco de canais */
+.cel .c07-pl .c07-mil{grid-row:9;margin-top:52px;padding-top:20px;border-top:1px solid var(--linha-2);flex-direction:row;align-items:baseline;gap:12px}
+.cel .c07-mil b{font-size:64px;letter-spacing:-.04em}
+.cel .c07-mil b i{margin-right:3px}
+.cel .c07-mil>span{font-size:20px;margin-top:0}
+
+/* cada ponto é uma loja: uma linha por canal, mesma altura, largura proporcional */
+.cel .c07-pl .c07-loj{grid-column:2;margin-top:22px;width:calc((var(--c) + 1)*6px);height:96px}
+.cel .c07-loj i{width:calc(var(--c)*6px);height:96px;background:radial-gradient(circle,var(--k) 0 2px,transparent 2.4px) 0 0/6px 6px}
+.cel .c07-loj i+i{left:calc(var(--c)*6px);width:6px;height:calc(var(--r)*6px)}
+.cel .c07-pl .c07-lr{grid-column:1;margin-top:22px;align-items:flex-start!important;text-align:left!important;gap:4px}
+.cel .c07-lr b{font-size:34px;letter-spacing:-.02em}
+.cel .c07-lr span{font-size:14px}
+.cel .c07-lr::after{font-size:12px;opacity:.55;margin-top:2px}
+.cel .c07-lka::after{content:'onda 1'}
+.cel .c07-lrg::after,.cel .c07-lhp::after{content:'onda 2'}
+.cel .c07-lvt::after{content:'onda 3'}
+.cel .c07-pl .c07-ka,.cel .c07-pl .c07-lka{grid-row:10}
+.cel .c07-pl .c07-rg,.cel .c07-pl .c07-lrg{grid-row:11}
+.cel .c07-pl .c07-hp,.cel .c07-pl .c07-lhp{grid-row:12}
+.cel .c07-pl .c07-vt,.cel .c07-pl .c07-lvt{grid-row:13}
+
+/* ---------- 25 · custo do ciclo: gráfico em largura cheia, depois o que medir ---------- */
+.cel .c07-t24 .c07-graf{position:relative;left:auto;top:auto;width:auto;height:auto;margin:6px 0 0;overflow:hidden}
+/* o vão à esquerda do eixo some: o gráfico ganha largura */
+.cel .c07-graf>svg{width:calc(100% * 900 / 830);height:auto;margin-left:calc(-100% * 60 / 830)}
+.cel .c07-graf path{vector-effect:non-scaling-stroke}
+.cel .c07-sku,.cel .c07-sis{stroke-dasharray:none}
+.cel .c07-sku{stroke-width:1.5}
+.cel .c07-sis{stroke-width:3}
+.cel .c07-tx{font-size:28px}
+.cel .c07-rs,.cel .c07-rv{font-size:30px}
+.cel .c07-rv{font-size:27px;transform:translateY(6px)}
+.cel .c07-ini text{font-size:28px}
+.cel .c07-ini text:first-of-type{transform:translateY(88px)}
+.cel .c07-ini text:last-of-type{transform:translateY(100px)}
+.cel .c07-graf .c07-tranca{position:static;margin-top:10px;font-size:14px}
+.cel .c07-t24 .c07-med{position:static;margin-top:10px}
+.cel .c07-med h3{font-size:16px;margin-bottom:10px}
+.cel .c07-med li{font-size:19px;gap:16px;padding:15px 0 16px}
+.cel .c07-med li::before{font-size:13px}
+.cel .c07-painel{margin-top:22px;font-size:15px}
+
+/* ---------- 26 · seis respostas: degraus deitados que crescem até o 06, sobre a base ---------- */
+.cel .c07-t25 .c07-esc{position:static;height:auto;display:flex;flex-direction:column;gap:6px}
+.cel .c07-esc .c07-trilha{display:none}
+.cel .c07-esc .c07-deg{position:relative;left:auto;bottom:auto;height:auto;width:calc(62% + var(--i)*7.6%)}
+.cel .c07-deg>div{position:relative;inset:auto;flex-direction:row;align-items:baseline;gap:14px;padding:15px 16px 16px}
+.cel .c07-deg>div::before{font-size:24px;min-width:32px}
+.cel .c07-deg b{font-size:16px;line-height:1.2}
+.cel .c07-esc .c07-deg.on{width:100%}
+.cel .c07-deg.on>div{flex-direction:column;align-items:flex-start;gap:6px;padding:18px 18px 20px}
+.cel .c07-deg.on>div::before{font-size:48px}
+.cel .c07-deg.on b{font-size:28px}
+.cel .c07-deg.on .c07-px{margin-top:4px;font-size:14px}
+.cel .c07-esc .c07-base{position:relative;left:auto;right:auto;bottom:auto;height:auto;margin-top:14px;grid-template-columns:1fr 1fr}
+.cel .c07-teto{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:20px 18px;border-right:0;border-bottom:1px solid var(--linha-cl2)}
+.cel .c07-teto img{width:150px}
+.cel .c07-teto span{font-size:13px}
+.cel .c07-tij{padding:15px 18px 16px;font-size:15px;border-left:0;border-top:1px solid var(--linha-cl)}
+.cel .c07-tij:nth-of-type(even){border-left:1px solid var(--linha-cl)}
+.cel .c07-teto+.c07-tij,.cel .c07-teto+.c07-tij+.c07-tij{border-top:0}
+
+/* ---------- 27 · fechamento: uma tela cheia ---------- */
+.cel .tela.c07-fecha{min-height:780px;gap:0;padding:28px 20px 26px;justify-content:space-between}
+.cel .c07-fundo{top:auto;bottom:0;left:0;right:0;width:100%;height:62%}
+.cel .c07-fundo img{object-position:56% 50%;opacity:.7;transform:none}
+.cel .c07-veu{background:linear-gradient(180deg,#050505 0%,#050505 38%,rgba(5,5,5,.55) 62%,rgba(5,5,5,.2) 80%,rgba(5,5,5,.85) 100%)}
+.cel .c07-fx{position:relative;left:auto;top:auto;width:auto}
+.cel .c07-fx .eyebrow{display:block;line-height:1.5;text-wrap:balance}
+.cel .c07-logo{margin:34px 0 0;width:250px}
+.cel .c07-logo img{width:250px}
+.cel .c07-traco{width:100%;height:auto;margin:18px 0 22px}
+.cel .c07-traco path{vector-effect:non-scaling-stroke;stroke-dasharray:none;stroke-width:2}
+.cel .c07-traco circle{r:9px}
+.cel .c07-fecha .c07-fx h2{font-size:30px!important;line-height:1.12!important;letter-spacing:-.02em}
+.cel .c07-fecha .c07-fx h2 br{display:inline}
+.cel .c07-sub{margin-top:20px;font-size:16px;line-height:1.4;gap:10px}
+.cel .c07-sub span{font-size:15px;padding:5px 12px}
+.cel .c07-ob{position:relative;right:auto;bottom:auto;margin-top:auto;padding-top:64px;font-size:64px}
+.cel .c07-meta{position:relative;left:auto;right:auto;bottom:auto;margin-top:22px;flex-direction:column;gap:6px;padding-top:16px}
+.cel .c07-meta span{font-size:13px}
+.cel .c07-fundo-m{width:auto}

@@ -26,7 +26,7 @@
     html.classList.toggle('cel',cel);
     if(!modoPdf)html.classList.toggle('pdf',cel);
     if(cel){
-      stage.style.transform='';html.style.setProperty('--z',innerWidth/1600);
+      stage.style.transform='';
       telas.forEach(t=>{t.classList.remove('saindo');t.classList.add('ativa');});
       setTimeout(()=>telas.forEach(fios),120);
       return;
