@@ -25,7 +25,7 @@ a{color:inherit}
 .topo .demo{font-family:var(--t);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid rgba(255,255,255,.35);border-radius:99px}
 /* veio da loja */
 .loja{margin:14px 14px 0;border-radius:18px;background:var(--ink);color:#fff;padding:16px;display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;position:relative;overflow:hidden;animation:entra .7s .1s both}
-.loja::after{content:'';position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(142,216,81,.35),transparent 70%)}
+.loja::after{content:none}
 .loja .ic{width:52px;height:52px;border-radius:14px;background:var(--verde);color:var(--ink);display:grid;place-items:center;position:relative}
 .loja .ic::before{content:'';position:absolute;inset:-5px;border-radius:18px;border:2px solid var(--verde);animation:halo 2.2s ease-out infinite}
 .loja .ic svg{width:28px;height:28px}
@@ -100,7 +100,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .bt{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:16px;font-family:var(--t);font-weight:700;font-size:16px;text-decoration:none;background:var(--ink);color:#fff}
 .bt svg{width:20px;height:20px}
 .fixo{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(244,245,242,.94);backdrop-filter:blur(10px);border-top:1px solid var(--linha);z-index:30}
-.fixo .bt{background:var(--laranja);box-shadow:0 8px 24px rgba(255,80,0,.3)}
+.fixo .bt{background:var(--laranja)}
 .rod{margin:28px 18px 0;padding:18px 0 8px;border-top:1px solid var(--linha);font-size:11.5px;line-height:1.55;opacity:.7;text-align:center}
 .rod b{font-family:var(--t);font-weight:700;letter-spacing:.04em}
 @keyframes entra{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
@@ -234,10 +234,10 @@ tr:last-child th,tr:last-child td{border-bottom:0}
     var box = document.getElementById('loja');
     box.classList.remove('direto');
     document.getElementById('lj-ey').textContent = 'Veio da loja?';
-    document.getElementById('lj-t').textContent = 'Você leu o QR da peça ' + peca + (nomes[peca] ? ' · ' + nomes[peca] : '') + '.';
+    document.getElementById('lj-t').textContent = 'Você leu o QR da ' + (nomes[peca] || 'peça da loja') + '.';
     document.getElementById('lj-p').textContent = 'Visita medida por origem, de forma agregada e sem dado pessoal.';
     var c = document.createElement('div'); c.className = 'chips';
-    [['Origem', /^qr/i.test(origem) ? 'QR' : origem], ['Peça', peca], ['Loja', loja || 'não informada']].forEach(function (p) {
+    [['Origem', /^qr/i.test(origem) ? 'QR' : origem], ['Peça', nomes[peca] || 'peça da loja'], ['Loja', loja || 'não informada']].forEach(function (p) {
       var s = document.createElement('span'); s.textContent = p[0] + ' '; var e = document.createElement('em'); e.textContent = p[1]; s.appendChild(e); c.appendChild(s);
     });
     box.appendChild(c);
