@@ -1,0 +1,121 @@
+/* Capítulo "As peças": uma tela por peça, Brastemp primeiro; a seta troca para a Consul na mesma tela (mesma câmera).
+   Painel na cor da marca à esquerda, palco cinza do render à direita (o mesmo cinza do fundo das animações). */
+.tela.pp{--pp-bt:#FF5000;--pp-bt2:#850541;--pp-cn:#368A44;--pp-cn2:#9ACA3C;--pp-palco:#E3E3E4;background:var(--pp-palco);color:var(--ink)}
+.tela.pp[data-marca="pb"]{--pp-cor:var(--pp-bt);--pp-cor2:var(--pp-bt2)}
+.tela.pp[data-marca="pc"]{--pp-cor:var(--pp-cn);--pp-cor2:var(--pp-cn2)}
+
+/* painel da marca */
+.pp-painel{position:absolute;left:0;top:0;bottom:0;width:548px;background:var(--pp-cor);color:#fff;padding:150px 64px 0 88px;display:flex;flex-direction:column;z-index:3;
+  transition:background-color .8s cubic-bezier(.6,0,.2,1);overflow:hidden}
+.pp-painel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--pp-cor2);transition:background-color .8s}
+.tela.pp .topo .cli-logo{content:url(logos/logo-whirlpool-branco.png)}
+.tela.pp .topo .lab{content:url(forprint/logo-branco.png)}
+.pp-cat{font-family:var(--titulo);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.9;display:flex;gap:10px;align-items:center}
+.pp-cat i{display:inline-block;width:26px;height:2px;background:currentColor;opacity:.7}
+.pp-nome{font-family:var(--titulo);font-weight:700;font-size:62px;line-height:1.02;letter-spacing:-.025em;margin-top:18px;max-width:420px}
+.pp-sub{font-family:var(--titulo);font-weight:500;font-size:22px;margin-top:10px;opacity:.92}
+.pp-lead{font-family:var(--corpo);font-weight:400;font-size:19px;line-height:1.48;margin-top:26px;max-width:396px}
+.pp-spec{list-style:none;margin-top:auto;margin-bottom:28px;max-width:396px}
+.pp-spec li{display:grid;grid-template-columns:1fr;gap:2px;padding:12px 0;border-top:1px solid rgba(255,255,255,.3)}
+.pp-spec b{font-family:var(--titulo);font-weight:700;font-size:24px;letter-spacing:-.01em;line-height:1.15}
+.pp-spec span{font-size:14px;line-height:1.4;opacity:.9}
+.pp-pe{display:flex;align-items:center;justify-content:space-between;gap:18px;height:96px;border-top:1px solid rgba(255,255,255,.3);margin-bottom:22px;position:relative}
+.pp-logo{position:relative;height:30px;width:170px}
+.pp-logo img{position:absolute;left:0;top:50%;transform:translateY(-50%);max-height:30px;max-width:170px;transition:opacity .5s}
+.pp-logo img.lg-pc{max-height:34px}
+
+/* chave de marca */
+.pp-sw{display:flex;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;padding:3px;gap:2px;position:relative;z-index:4}
+.pp-sw button{font-family:var(--titulo);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:9px 14px;border-radius:999px;color:#fff;opacity:.75;transition:background .4s,color .4s,opacity .3s}
+.pp-sw button[aria-pressed="true"]{background:#fff;color:var(--pp-cor);opacity:1}
+.pp-sw button:disabled{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}
+.pp-dica{position:absolute;right:0;top:-26px;font-family:var(--titulo);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;white-space:nowrap}
+.pp-dica kbd{font-family:inherit;border:1px solid rgba(255,255,255,.7);border-radius:3px;padding:0 4px;margin:0 2px}
+
+/* a marca que aparece: logo e textos por marca */
+.tela.pp [data-m]{transition:opacity .55s ease}
+.tela.pp[data-marca="pb"] .pp-painel [data-m="pc"],.tela.pp[data-marca="pc"] .pp-painel [data-m="pb"]{opacity:0;position:absolute;pointer-events:none;visibility:hidden}
+.tela.pp .pp-txt[data-m]{display:inline}
+
+/* palco */
+.pp-palco{position:absolute;left:548px;right:0;top:0;bottom:0;z-index:2}
+.pp-hero{position:absolute;left:40px;right:40px;top:84px;bottom:224px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.tela.pp[data-marca="pb"] .pp-hero[data-m="pb"],.tela.pp[data-marca="pc"] .pp-hero[data-m="pc"]{opacity:1;visibility:visible}
+.pp-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.pp-hero img.still{display:none}
+.pp-hero img.pp-sai{opacity:0}
+.pp-hero{cursor:zoom-in}
+.pp-rot{position:absolute;left:0;top:-36px;font-family:var(--titulo);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2a2a2a;display:flex;align-items:center;gap:9px}
+.pp-rot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pp-cor);transition:background .8s}
+.pp-rot.anim::before{animation:ppPisca 1.6s infinite}
+@keyframes ppPisca{50%{opacity:.25}}
+
+/* fotos */
+.pp-tira{position:absolute;left:40px;right:40px;bottom:84px;height:100px;display:flex;gap:10px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.tela.pp[data-marca="pb"] .pp-tira[data-m="pb"],.tela.pp[data-marca="pc"] .pp-tira[data-m="pc"]{opacity:1;visibility:visible}
+.pp-th{position:relative;flex:1 1 0;max-width:150px;height:100px;background:#EDEDEE;border:1px solid rgba(17,17,17,.1);overflow:hidden;padding:0;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pp-th img{width:100%;height:100%;object-fit:cover}
+.pp-th:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.pp-th.on{border:2px solid var(--pp-cor)}
+.pp-th.pp-v::after{content:"";position:absolute;left:8px;bottom:8px;width:0;height:0;border-left:11px solid var(--pp-cor);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.pp-leg{position:absolute;left:40px;bottom:194px;font-family:var(--corpo);font-size:14px;color:#3a3a3a;opacity:.9}
+.pp-nota{position:absolute;right:40px;bottom:196px;font-family:var(--titulo);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6a6a6a}
+
+/* rodapé e botões do topo sobre a tela da peça */
+html.pp-on #rodape .assin{color:#fff;opacity:.85}
+html.pp-on #topoBt{color:var(--ink)}
+html.pp-on #fio{color:var(--ink)}
+
+/* entrada */
+.tela.pp.ativa .pp-painel>*{animation:kSobe .7s var(--d,0s) cubic-bezier(.2,.7,.2,1) both}
+.tela.pp.ativa .pp-palco{animation:ppPalco .9s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ppPalco{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+/* abertura do capítulo */
+.tela.pp-abre{background:#111;color:#F4F5F2}
+.pp-abre .pa-top{position:absolute;left:88px;top:112px;right:88px;display:grid;grid-template-columns:1.7fr 1fr;gap:64px;align-items:end}
+.pp-abre .pa-k{font-family:var(--titulo);font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
+.pp-abre h2{font-family:var(--titulo);font-weight:700;font-size:46px;line-height:1.08;letter-spacing:-.025em}
+.pp-abre h2 em{font-style:normal;color:#FF5000}
+.pp-abre h2 em.ppc{color:#9ACA3C}
+.pp-abre .pa-sub{font-size:17px;line-height:1.5;opacity:.82;max-width:460px}
+.pp-abre .pa-sub b{font-weight:500;color:#fff}
+.pp-abre .pa-grade{position:absolute;left:88px;right:88px;top:404px;bottom:96px;display:grid;grid-template-columns:4fr 1.06fr 3.2fr;gap:22px}
+.pp-abre .pa-g{display:flex;flex-direction:column;min-width:0}
+.pp-abre .pa-g h3{font-family:var(--titulo);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid rgba(244,245,242,.3);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;white-space:nowrap}
+.pp-abre .pa-g h3 span{opacity:.55;font-weight:400;letter-spacing:.06em;text-transform:none;font-family:var(--corpo);font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.pp-abre .pa-cs{display:flex;gap:12px;flex:1;min-height:0}
+.pp-abre .pa-c{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:#E3E3E4;color:#111;text-align:left;transition:transform .3s,box-shadow .3s;position:relative}
+.pp-abre .pa-c:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(0,0,0,.45)}
+.pp-abre .pa-c .im{flex:1;min-height:0;position:relative}
+.pp-abre .pa-c img{position:absolute;inset:14px 12px 4px;width:calc(100% - 24px);height:calc(100% - 18px);object-fit:contain}
+.pp-abre .pa-c .tx{padding:10px 12px 12px;border-top:3px solid #FF5000;background:#fff}
+.pp-abre .pa-c .tx b{display:block;font-family:var(--titulo);font-weight:700;font-size:15px;line-height:1.15}
+.pp-abre .pa-c .tx small{display:block;font-size:11.5px;opacity:.6;margin-top:3px}
+.pp-abre .pa-c .n{position:absolute;left:10px;top:8px;font-family:var(--titulo);font-weight:700;font-size:12px;letter-spacing:.08em;color:#6a6a6a;z-index:2}
+.pp-abre .pa-c .m2{position:absolute;right:8px;top:8px;display:flex;gap:4px;z-index:2}
+.pp-abre .pa-c .m2 i{width:10px;height:10px;border-radius:50%;background:#FF5000}
+.pp-abre .pa-c .m2 i.ppc{background:#368A44}
+.pp-abre .pa-c .m2 i.ppc-off{background:transparent;border:1.5px solid #368A44}
+.tela.pp-abre.ativa .pa-c{animation:kSobe .7s var(--d,0s) cubic-bezier(.2,.7,.2,1) both}
+
+/* PDF: foto parada no lugar da animação */
+html.pdf .pp-hero img.anim{display:none}
+html.pdf .pp-hero img.still{display:block}
+html.pdf .pp-dica{display:none}
+html.pdf .pp-rot.anim{visibility:hidden}
+
+/* celular em pé: painel em cima, palco embaixo */
+html.cel .tela.pp{padding:0;gap:0}
+html.cel .tela.pp .pp-painel{position:relative;width:auto;inset:auto;padding:28px 22px 0}
+html.cel .tela.pp .pp-nome{font-size:40px}
+html.cel .tela.pp .topo{background:var(--pp-cor);padding:20px 22px 0;margin:0;transition:background-color .8s}   /* logos brancos sobre a cor da marca, não sobre o cinza */
+html.cel .tela.pp .pp-spec{margin-top:22px}
+html.cel .tela.pp .pp-palco{position:relative;left:auto;inset:auto;height:120vw}
+html.cel .tela.pp .pp-hero{top:46px;bottom:130px;left:12px;right:12px}
+html.cel .tela.pp .pp-tira{left:12px;right:12px;bottom:14px;height:70px;overflow-x:auto}
+html.cel .tela.pp .pp-th{flex:0 0 90px;height:70px}
+html.cel .tela.pp .pp-leg,html.cel .tela.pp .pp-nota,html.cel .pp-dica{display:none}
+html.cel .tela.pp-abre .pa-top,html.cel .tela.pp-abre .pa-grade{position:relative;inset:auto;display:flex;flex-direction:column;gap:16px}
+html.cel .tela.pp-abre .pa-cs{flex-wrap:wrap}
+html.cel .tela.pp-abre .pa-c{flex:1 1 40%;height:220px}

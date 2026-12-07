@@ -1,0 +1,1079 @@
+{
+ "testeira": {
+  "pb": {
+   "hero": [
+    "anim",
+    "pb-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "Cambiável na geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "Iluminada na geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Na lavadora",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "No micro-ondas de 20 L",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f4.webp",
+     "pb-t4.webp",
+     "Fora do produto",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f5.webp",
+     "pb-t5.webp",
+     "A caixa de luz por dentro",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "img",
+    "pc-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Cambiável na geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "Iluminada na geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Na lavadora",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "No micro-ondas de 20 L",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f4.webp",
+     "pc-t4.webp",
+     "Fora do produto",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f5.webp",
+     "pc-t5.webp",
+     "A caixa de luz por dentro",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    942,
+    392
+   ]
+  ]
+ },
+ "totem": {
+  "pb": {
+   "hero": [
+    "anim",
+    "pb-hero.webp",
+    [
+     640,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "Quina para a frente",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "Face de frente",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Base de aço",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "Topo",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     800,
+     1000
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "anim",
+    "pc-hero.webp",
+    [
+     640,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Quina para a frente",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "Face de frente",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Base de aço",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "Topo",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
+    [
+     800,
+     1000
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    405,
+    460
+   ]
+  ]
+ },
+ "lama": {
+  "pb": {
+   "hero": [
+    "anim",
+    "pb-hero.webp",
+    [
+     640,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "Frente",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "3/4",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Verso: a mesma arte",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "Perfil oval",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pb-f4.webp",
+     "pb-t4.webp",
+     "Boca aberta, polionda de 5 mm",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     800,
+     1000
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "anim",
+    "pc-hero.webp",
+    [
+     640,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Frente",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "3/4",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Verso: a mesma arte",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "Perfil oval",
+     [
+      800,
+      1000
+     ]
+    ],
+    [
+     "pc-f4.webp",
+     "pc-t4.webp",
+     "Boca aberta, polionda de 5 mm",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
+    [
+     800,
+     1000
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    306,
+    460
+   ]
+  ]
+ },
+ "capacho": {
+  "pb": {
+   "hero": [
+    "anim",
+    "pb-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "Na geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "No fogão",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Na lavadora",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "Vista de cima",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f4.webp",
+     "pb-t4.webp",
+     "Borda chanfrada",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "anim",
+    "pc-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Na geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "No fogão",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Na lavadora",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "Vista de cima",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f4.webp",
+     "pc-t4.webp",
+     "Borda chanfrada",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    496,
+    280
+   ]
+  ]
+ },
+ "polionda": {
+  "pb": {
+   "hero": [
+    "img",
+    "pb-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "French door",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "Geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Lavadora",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "Duas lavadoras",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f4.webp",
+     "pb-t4.webp",
+     "A coluna",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f5.webp",
+     "pb-t5.webp",
+     "As placas, uma a uma",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    500,
+    460
+   ]
+  ]
+ },
+ "portico": {
+  "pb": {
+   "hero": [
+    "anim",
+    "pb-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "Testeira em luz",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "Aberto no máximo",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Frente",
+     [
+      1200,
+      1200
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "Lateral",
+     [
+      600,
+      1200
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "anim",
+    "pc-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Testeira em luz",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "Aberto no máximo",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Frente",
+     [
+      1200,
+      1200
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "Lateral",
+     [
+      600,
+      1200
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    491,
+    460
+   ]
+  ]
+ },
+ "ambientacao": {
+  "pb": {
+   "hero": [
+    "anim",
+    "pb-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "Geladeira e fogão",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "French door",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Lavadora",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "Crescendo para o lado",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pb-f4.webp",
+     "pb-t4.webp",
+     "O verso com a padronagem",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pb-f5.webp",
+     "pb-t5.webp",
+     "Os módulos",
+     [
+      1500,
+      1200
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     1500,
+     1200
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "anim",
+    "pc-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Geladeira e fogão",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "French door",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Lavadora",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "Crescendo para o lado",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pc-f4.webp",
+     "pc-t4.webp",
+     "O verso com as listras",
+     [
+      1500,
+      1200
+     ]
+    ],
+    [
+     "pc-f5.webp",
+     "pc-t5.webp",
+     "Os módulos",
+     [
+      1500,
+      1200
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
+    [
+     1500,
+     1200
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    390,
+    460
+   ]
+  ]
+ },
+ "brandspace": {
+  "pb": {
+   "hero": [
+    "anim",
+    "pb-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pb-f0.webp",
+     "pb-t0.webp",
+     "Cozinha",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f1.webp",
+     "pb-t1.webp",
+     "Lavanderia",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f2.webp",
+     "pb-t2.webp",
+     "Detalhe da cozinha",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f3.webp",
+     "pb-t3.webp",
+     "Detalhe da lavanderia",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f4.webp",
+     "pb-t4.webp",
+     "Testeira em luz",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f5.webp",
+     "pb-t5.webp",
+     "Lateral com o B=",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pb-f6.webp",
+     "pb-t6.webp",
+     "A estrutura",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pb-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "anim",
+    "pc-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Cozinha",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "Lavanderia",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Detalhe da cozinha",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "Detalhe da lavanderia",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f4.webp",
+     "pc-t4.webp",
+     "Testeira em luz",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f5.webp",
+     "pc-t5.webp",
+     "Lateral",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f6.webp",
+     "pc-t6.webp",
+     "A estrutura",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "card": [
+   "card.webp",
+   [
+    500,
+    460
+   ]
+  ]
+ }
+}
