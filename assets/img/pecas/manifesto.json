@@ -568,7 +568,7 @@
  "polionda": {
   "pb": {
    "hero": [
-    "img",
+    "anim",
     "pb-hero.webp",
     [
      1000,
@@ -633,6 +633,79 @@
    ],
    "pdf": [
     "pb-pdf.webp",
+    [
+     1000,
+     800
+    ]
+   ]
+  },
+  "pc": {
+   "hero": [
+    "anim",
+    "pc-hero.webp",
+    [
+     1000,
+     800
+    ]
+   ],
+   "fotos": [
+    [
+     "pc-f0.webp",
+     "pc-t0.webp",
+     "Geladeira larga",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f1.webp",
+     "pc-t1.webp",
+     "Geladeira",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f2.webp",
+     "pc-t2.webp",
+     "Lavadora",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f3.webp",
+     "pc-t3.webp",
+     "Duas lavadoras",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f4.webp",
+     "pc-t4.webp",
+     "A coluna",
+     [
+      1000,
+      800
+     ]
+    ],
+    [
+     "pc-f5.webp",
+     "pc-t5.webp",
+     "As placas, uma a uma",
+     [
+      1000,
+      800
+     ]
+    ]
+   ],
+   "pdf": [
+    "pc-pdf.webp",
     [
      1000,
      800
