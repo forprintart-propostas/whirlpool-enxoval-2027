@@ -28,7 +28,7 @@
   }
   pp.forEach(t=>{
     $$('.pp-sw button',t).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(t.dataset.marca!==b.dataset.alvo)marca(t,b.dataset.alvo);}));
-    $$('.pp-th',t).forEach((b,k,all)=>b.addEventListener('click',e=>{e.stopPropagation();mostraFoto(t,b.dataset.m,[...b.parentNode.children].indexOf(b));}));
+    $$('.pp-th',t).forEach((b,k,all)=>b.addEventListener('click',e=>{e.stopPropagation();mostraFoto(t,b.dataset.m,[...b.closest('.pp-tira').querySelectorAll('.pp-th')].indexOf(b));}));
     $$('.pp-hero',t).forEach(h=>h.addEventListener('click',e=>{e.stopPropagation();const i=h.querySelector('img.vis'),cx=document.getElementById('cxImg');
       cx.src=i.getAttribute('src').split('#')[0];cx.alt=i.alt||'';document.getElementById('caixa').classList.add('aberta');}));
   });

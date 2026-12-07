@@ -58,6 +58,15 @@
 .pp-th:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
 .pp-th.on{border:2px solid var(--pp-cor)}
 .pp-th.pp-v::after{content:"";position:absolute;left:8px;bottom:8px;width:0;height:0;border-left:11px solid var(--pp-cor);border-top:7px solid transparent;border-bottom:7px solid transparent}
+/* tira em grupos (testeira: sem LED e com LED): rótulo e fio embaixo de cada grupo */
+.pp-tg{gap:26px}
+.pp-g{position:relative;display:flex;gap:10px;min-width:0}
+.pp-g .pp-th{min-width:0}
+.pp-g::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:#bdbdbf}
+.pp-g+.pp-g::after{background:var(--pp-cor);transition:background .8s}
+.pp-gt{position:absolute;left:0;bottom:-34px;font-family:var(--titulo);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#2a2a2a;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.pp-gt::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #8a8a8c;box-sizing:border-box}
+.pp-g+.pp-g .pp-gt::before{border:0;background:var(--pp-cor);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 10px 2px var(--pp-cor)}
 .pp-leg{position:absolute;left:40px;bottom:194px;font-family:var(--corpo);font-size:14px;color:#3a3a3a;opacity:.9}
 .pp-nota{position:absolute;right:40px;bottom:196px;font-family:var(--titulo);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6a6a6a}
 
@@ -115,6 +124,9 @@ html.cel .tela.pp .pp-palco{position:relative;left:auto;inset:auto;height:120vw}
 html.cel .tela.pp .pp-hero{top:46px;bottom:130px;left:12px;right:12px}
 html.cel .tela.pp .pp-tira{left:12px;right:12px;bottom:14px;height:70px;overflow-x:auto}
 html.cel .tela.pp .pp-th{flex:0 0 90px;height:70px}
+html.cel .tela.pp .pp-tg{gap:12px}
+html.cel .tela.pp .pp-g::after{display:none}
+html.cel .tela.pp .pp-gt{bottom:auto;top:4px;left:4px;z-index:2;background:rgba(255,255,255,.92);padding:3px 6px;font-size:9px;letter-spacing:.08em}
 html.cel .tela.pp .pp-leg,html.cel .tela.pp .pp-nota,html.cel .pp-dica{display:none}
 html.cel .tela.pp-abre .pa-top,html.cel .tela.pp-abre .pa-grade{position:relative;inset:auto;display:flex;flex-direction:column;gap:16px}
 html.cel .tela.pp-abre .pa-cs{flex-wrap:wrap}
