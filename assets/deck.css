@@ -2345,7 +2345,7 @@ svg.c06-dq .dm{font-size:13px}
 @keyframes c06Cam{0%,30%{opacity:1}37%,94%{opacity:0}100%{opacity:1}}
 @keyframes c06Link{0%,12%{opacity:0}16%,30%{opacity:1}35%,100%{opacity:0}}
 
-/* ---------- 22 · ClickLab ---------- */
+/* ---------- 22 · Vitrine Virtual ---------- */
 .c06-cl{display:grid;grid-template-columns:270px 430px 1fr;column-gap:76px;margin-top:26px;align-items:start}
 .c06-fluxo{position:relative;padding-left:44px;padding-top:6px}
 .c06-fluxo ol{list-style:none}
@@ -2454,7 +2454,7 @@ html:not(.pdf) .tela.ativa .c06b-zero b{animation:c06bZero 1s 1.6s both}
 @keyframes c06bRe{0%,63.7%{opacity:0}63.8%,100%{opacity:1}}
 @keyframes c06bProg{0%{transform:scaleX(0)}38%{transform:scaleX(.45)}63.8%{transform:scaleX(.45)}100%{transform:scaleX(1)}}
 @keyframes c06bZero{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
-/* 22 · ClickLab: simulação na página de produto do Magazine Luiza (rola até a descrição, que vira vitrine) */
+/* 22 · Vitrine Virtual: simulação na página de produto do Magazine Luiza (rola até a descrição, que vira vitrine) */
 .c06m .cab h2{font-size:52px}
 .c06m-nav{position:absolute;left:0;top:126px;width:990px;height:555px;background:#f2f3f5;border-radius:10px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);font-family:var(--corpo);color:#343b3f}
 .c06m-barra{height:34px;background:#e4e5e8;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid #d3d5d9}
@@ -3306,7 +3306,7 @@ html.cel,.cel body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto
 .cel .c05-gates ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px;border-top:0}
 .cel .c05-gates li{font-size:15px;border-top:.6px solid var(--ink);padding:8px 8px 0 0}
 .cel .c05-gates li::before{font-size:12px}
-/* ===== celular em pé · telas 21 a 23 (s06: QR na régua, ClickLab no Magalu, LED que volta sozinha) ===== */
+/* ===== celular em pé · telas 21 a 23 (s06: QR na régua, Vitrine Virtual no Magalu, LED que volta sozinha) ===== */
 
 /* ---------- 21 · aponte a câmera ----------
    ordem: render da régua > QR grande e legível (detalhe A) > celular com a vitrine ao lado da chamada > altura de leitura */
@@ -3324,7 +3324,7 @@ html.cel,.cel body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto
 .cel .c06-t21 svg.c06-el .dm{font-size:14px}
 .cel .c06-t21 svg.c06-el .nt{font-size:13.5px}
 
-/* ---------- 22 · ClickLab no Magazine Luiza ----------
+/* ---------- 22 · Vitrine Virtual no Magazine Luiza ----------
    o navegador vira a página de celular do Magalu (cabeçalho com busca embaixo, descrição em coluna);
    o bloco da direita desce para depois da simulação */
 .cel .c06m .c06m-nav{position:relative;left:auto;top:auto;width:100%;height:auto;border-radius:10px;box-shadow:0 24px 40px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
